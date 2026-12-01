@@ -76,6 +76,11 @@
           <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean" />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000242_4837_42d6_8E90_4C309AC9766B" value="1" />
         </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst9F698B_4C93_438b_AD4A_57857A43CB99" association="EAID_CA9F698B_4C93_438b_AD4A_57857A43CB99" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000243__4C93_438b_AD4A_57857A43CB99" value="1" />
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst9F698B_4C93_438b_AD4A_57857A43CB99-_ownedComment.0" body="The owning Project." />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000244__4C93_438b_AD4A_57857A43CB99" value="1" />
+        </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstE84187_01D1_4e2e_99BD_B9434F7D5F63" association="EAID_F0E84187_01D1_4e2e_99BD_B9434F7D5F63" name="defaultReviewers" type="EAID_F97B463E_1496_417b_A0FD_4AD413AF5156">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000245__01D1_4e2e_99BD_B9434F7D5F63" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstE84187_01D1_4e2e_99BD_B9434F7D5F63-_ownedComment.0" body="References the default &lt;see cref=&quot;User&quot; /&gt; reviewers designated for this &lt;see cref=&quot;BranchProtectionRule&quot; /&gt;." />
@@ -121,10 +126,6 @@ inv viewerCannotMerge: self.mergeAllowedFor-&amp;gt;excludes(ProjectMemberRole::
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_CA9F698B_4C93_438b_AD4A_57857A43CB99">
         <memberEnd xmi:idref="EAID_dst9F698B_4C93_438b_AD4A_57857A43CB99" />
         <memberEnd xmi:idref="EAID_src9F698B_4C93_438b_AD4A_57857A43CB99" />
-        <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dst9F698B_4C93_438b_AD4A_57857A43CB99" association="EAID_CA9F698B_4C93_438b_AD4A_57857A43CB99" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
-          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000243__4C93_438b_AD4A_57857A43CB99" value="1" />
-          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000244__4C93_438b_AD4A_57857A43CB99" value="1" />
-        </ownedEnd>
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_F0E84187_01D1_4e2e_99BD_B9434F7D5F63">
         <memberEnd xmi:idref="EAID_dstE84187_01D1_4e2e_99BD_B9434F7D5F63" />
@@ -147,6 +148,11 @@ inv viewerCannotMerge: self.mergeAllowedFor-&amp;gt;excludes(ProjectMemberRole::
           <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_8451AA96_A2B7_4914_B931_BF848355CDA2" />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000250_F80D_42ac_AC82_9391EBDF1D3B" value="1" />
         </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst79CFB9_5D82_4657_8A37_9E08551953ED" association="EAID_EB79CFB9_5D82_4657_8A37_9E08551953ED" name="owningReview" type="EAID_EC35D2FB_8E58_4c29_B714_6FD315478D11">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000251__5D82_4657_8A37_9E08551953ED" value="1" />
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst79CFB9_5D82_4657_8A37_9E08551953ED-_ownedComment.0" body="The owning Review." />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000252__5D82_4657_8A37_9E08551953ED" value="1" />
+        </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_src576474_5CDA_4a6c_A55D_49767D9BD746" aggregation="composite" association="EAID_91576474_5CDA_4a6c_A55D_49767D9BD746" isOrdered="true" name="replies" type="EAID_8A288F40_F8C6_4f50_9BE9_6C71E11F580E">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000253__5CDA_4a6c_A55D_49767D9BD746" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src576474_5CDA_4a6c_A55D_49767D9BD746-_ownedComment.0" body="Contains threaded reply instances nested under this comment." />
@@ -157,18 +163,10 @@ inv viewerCannotMerge: self.mergeAllowedFor-&amp;gt;excludes(ProjectMemberRole::
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_EB79CFB9_5D82_4657_8A37_9E08551953ED">
         <memberEnd xmi:idref="EAID_dst79CFB9_5D82_4657_8A37_9E08551953ED" />
         <memberEnd xmi:idref="EAID_src79CFB9_5D82_4657_8A37_9E08551953ED" />
-        <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dst79CFB9_5D82_4657_8A37_9E08551953ED" association="EAID_EB79CFB9_5D82_4657_8A37_9E08551953ED" name="owningReview" type="EAID_EC35D2FB_8E58_4c29_B714_6FD315478D11">
-          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000251__5D82_4657_8A37_9E08551953ED" value="1" />
-          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000252__5D82_4657_8A37_9E08551953ED" value="1" />
-        </ownedEnd>
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_91576474_5CDA_4a6c_A55D_49767D9BD746">
         <memberEnd xmi:idref="EAID_dst576474_5CDA_4a6c_A55D_49767D9BD746" />
         <memberEnd xmi:idref="EAID_src576474_5CDA_4a6c_A55D_49767D9BD746" />
-        <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dst576474_5CDA_4a6c_A55D_49767D9BD746" association="EAID_91576474_5CDA_4a6c_A55D_49767D9BD746" name="owningComment" type="EAID_75DBCBD2_B2F5_4d72_9D5A_7FB22390923B">
-          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000373__5CDA_4a6c_A55D_49767D9BD746" value="1" />
-          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000374__5CDA_4a6c_A55D_49767D9BD746" value="1" />
-        </ownedEnd>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4" name="FunctionalProject">
         <generalization xmi:type="uml:Generalization" xmi:id="EAID_EB4B65F2_62A0_447f_8166_4A26C3B11B6D" general="EAID_F332305D_64EC_494a_960C_145ABE5F8E88" />
@@ -211,7 +209,7 @@ inv viewerCannotMerge: self.mergeAllowedFor-&amp;gt;excludes(ProjectMemberRole::
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_033B5325_7F34_4d2b_BEBB_644AE16F3E57-_ownedComment.0" body="The &lt;see cref=&quot;ProjectVisibility&quot; /&gt; controlling who can discover and access this project." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000268_7F34_4d2b_BEBB_644AE16F3E57" value="1" />
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst170BA7_33D8_4537_A515_62559F3C2737" association="EAID_FD170BA7_33D8_4537_A515_62559F3C2737" name="belongsTo" type="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst170BA7_33D8_4537_A515_62559F3C2737" association="EAID_FD170BA7_33D8_4537_A515_62559F3C2737" name="owningOrganization" type="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000269__33D8_4537_A515_62559F3C2737" value="1" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst170BA7_33D8_4537_A515_62559F3C2737-_ownedComment.0" body="References the &lt;see cref=&quot;Organization&quot; /&gt; to which the &lt;see cref=&quot;FunctionalProject&quot; /&gt; belongs." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000270__33D8_4537_A515_62559F3C2737" value="1" />
@@ -271,10 +269,6 @@ inv uniqueUserMembership: self.involves-&amp;gt;isUnique(m | m.user)</body>
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_1E466CF4_354D_4070_82A6_21582B4A026D">
         <memberEnd xmi:idref="EAID_dst466CF4_354D_4070_82A6_21582B4A026D" />
         <memberEnd xmi:idref="EAID_src466CF4_354D_4070_82A6_21582B4A026D" />
-        <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dst466CF4_354D_4070_82A6_21582B4A026D" association="EAID_1E466CF4_354D_4070_82A6_21582B4A026D" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
-          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000347__354D_4070_82A6_21582B4A026D" value="1" />
-          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000348__354D_4070_82A6_21582B4A026D" value="1" />
-        </ownedEnd>
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_4F12861D_9A1C_499c_89F0_F2DC89DF5B72">
         <memberEnd xmi:idref="EAID_dst12861D_9A1C_499c_89F0_F2DC89DF5B72" />
@@ -292,18 +286,10 @@ inv uniqueUserMembership: self.involves-&amp;gt;isUnique(m | m.user)</body>
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_A8334609_B221_4b40_9A48_7B8FD3E1C1B9">
         <memberEnd xmi:idref="EAID_dst334609_B221_4b40_9A48_7B8FD3E1C1B9" />
         <memberEnd xmi:idref="EAID_src334609_B221_4b40_9A48_7B8FD3E1C1B9" />
-        <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dst334609_B221_4b40_9A48_7B8FD3E1C1B9" association="EAID_A8334609_B221_4b40_9A48_7B8FD3E1C1B9" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
-          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000289__B221_4b40_9A48_7B8FD3E1C1B9" value="1" />
-          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000290__B221_4b40_9A48_7B8FD3E1C1B9" value="1" />
-        </ownedEnd>
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_DE5AEC15_F9EE_4eb3_8DF5_7DAD8ECC6517">
         <memberEnd xmi:idref="EAID_dst5AEC15_F9EE_4eb3_8DF5_7DAD8ECC6517" />
         <memberEnd xmi:idref="EAID_src5AEC15_F9EE_4eb3_8DF5_7DAD8ECC6517" />
-        <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dst5AEC15_F9EE_4eb3_8DF5_7DAD8ECC6517" association="EAID_DE5AEC15_F9EE_4eb3_8DF5_7DAD8ECC6517" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
-          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000387__F9EE_4eb3_8DF5_7DAD8ECC6517" value="1" />
-          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000388__F9EE_4eb3_8DF5_7DAD8ECC6517" value="1" />
-        </ownedEnd>
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="EAID_E756AD53_6E11_4069_A61E_E203DD7AFB28" name="FunctionalProjectPolicy">
         <generalization xmi:type="uml:Generalization" xmi:id="EAID_FBB5B67A_B12C_4e18_B617_65E6E405FB8C" general="EAID_F332305D_64EC_494a_960C_145ABE5F8E88" />
@@ -325,6 +311,11 @@ inv uniqueUserMembership: self.involves-&amp;gt;isUnique(m | m.user)</body>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_FD06176B_97F2_4d87_9D8F_5B54A147A131-_ownedComment.0" body="Asserts that the branching system for the version control is allowed or not." />
           <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean" />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000288_97F2_4d87_9D8F_5B54A147A131" value="1" />
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst334609_B221_4b40_9A48_7B8FD3E1C1B9" association="EAID_A8334609_B221_4b40_9A48_7B8FD3E1C1B9" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000289__B221_4b40_9A48_7B8FD3E1C1B9" value="1" />
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst334609_B221_4b40_9A48_7B8FD3E1C1B9-_ownedComment.0" body="The owning Project." />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000290__B221_4b40_9A48_7B8FD3E1C1B9" value="1" />
         </ownedAttribute>
         <ownedComment xmi:type="uml:Comment" xmi:id="EAID_E756AD53_6E11_4069_A61E_E203DD7AFB28-_ownedComment.0" body="The FunctionalProjectPolicy defines the policies associated to a specific &amp;lt;see cref=&quot;FunctionalProject&quot; /&amp;gt;." />
       </packagedElement>
@@ -439,7 +430,7 @@ inv respondedOnWhenAnswered: (self.status = InvitationStatus::Pending) = (self.r
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_33CEB65E_5C71_4d09_A098_84C969457ACA-_ownedComment.0" body="The current &lt;see cref=&quot;ActivationStatus&quot; /&gt; of the organization, controlling platform access for all its members." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000312_5C71_4d09_A098_84C969457ACA" value="1" />
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_srcBB4A39_3E63_47d2_A534_BE11EB78C85D" association="EAID_1CBB4A39_3E63_47d2_A534_BE11EB78C85D" name="involvedUser" type="EAID_979AADE8_35AE_48ec_B79D_8C0237AF17F7">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_srcBB4A39_3E63_47d2_A534_BE11EB78C85D" aggregation="composite" association="EAID_1CBB4A39_3E63_47d2_A534_BE11EB78C85D" name="involvedUser" type="EAID_979AADE8_35AE_48ec_B79D_8C0237AF17F7">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000313__3E63_47d2_A534_BE11EB78C85D" value="1" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcBB4A39_3E63_47d2_A534_BE11EB78C85D-_ownedComment.0" body="References the &lt;see cref=&quot;OrganizationMember&quot; /&gt; record." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000314__3E63_47d2_A534_BE11EB78C85D" value="*" />
@@ -484,10 +475,6 @@ inv uniqueUserMembership: self.involvedUser-&amp;gt;isUnique(m | m.user)</body>
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_5855FB64_EDB2_486f_9C94_7029D748659D">
         <memberEnd xmi:idref="EAID_dst55FB64_EDB2_486f_9C94_7029D748659D" />
         <memberEnd xmi:idref="EAID_src55FB64_EDB2_486f_9C94_7029D748659D" />
-        <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dst55FB64_EDB2_486f_9C94_7029D748659D" association="EAID_5855FB64_EDB2_486f_9C94_7029D748659D" name="owningOrganization" type="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
-          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000337__EDB2_486f_9C94_7029D748659D" value="1" />
-          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000338__EDB2_486f_9C94_7029D748659D" value="1" />
-        </ownedEnd>
       </packagedElement>
       <packagedElement xmi:type="uml:Association" xmi:id="EAID_B1F5ADAB_7C2D_4c3e_BDF8_2F214ED160FA">
         <memberEnd xmi:idref="EAID_dstF5ADAB_7C2D_4c3e_BDF8_2F214ED160FA" />
@@ -505,7 +492,7 @@ inv uniqueUserMembership: self.involvedUser-&amp;gt;isUnique(m | m.user)</body>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_A985A814_F065_42be_A854_77A226309018-_ownedComment.0" body="The &lt;see cref=&quot;OrganizationMembershipRole&quot; /&gt; granted to the invitee on acceptance." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000322_F065_42be_A854_77A226309018" value="1" />
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstF5ADAB_7C2D_4c3e_BDF8_2F214ED160FA" association="EAID_B1F5ADAB_7C2D_4c3e_BDF8_2F214ED160FA" name="organization" type="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstF5ADAB_7C2D_4c3e_BDF8_2F214ED160FA" association="EAID_B1F5ADAB_7C2D_4c3e_BDF8_2F214ED160FA" name="owningOrganization" type="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000323__7C2D_4c3e_BDF8_2F214ED160FA" value="1" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstF5ADAB_7C2D_4c3e_BDF8_2F214ED160FA-_ownedComment.0" body="References the &lt;see cref=&quot;Organization&quot; /&gt; the invitee is invited to join." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000324__7C2D_4c3e_BDF8_2F214ED160FA" value="1" />
@@ -515,14 +502,14 @@ inv uniqueUserMembership: self.involvedUser-&amp;gt;isUnique(m | m.user)</body>
           <constrainedElement xmi:idref="EAID_D5F3FAC2_C2BD_498c_846E_707D4A372869" />
           <specification xmi:type="uml:OpaqueExpression" xmi:id="EAID_COE000000_C2BD_498c_846E_707D4A372869">
             <body>-- Source: Roles-and-Permissions / Role Assignment Rule 2
-inv inviteeNotAlreadyMember: (self.status = InvitationStatus::Pending and self.invitee &amp;lt;&amp;gt; null) implies self.organization.involvedUser-&amp;gt;forAll(m | m.user &amp;lt;&amp;gt; self.invitee)</body>
+inv inviteeNotAlreadyMember: (self.status = InvitationStatus::Pending and self.invitee &amp;lt;&amp;gt; null) implies self.owningOrganization.involvedUser-&amp;gt;forAll(m | m.user &amp;lt;&amp;gt; self.invitee)</body>
           </specification>
         </ownedRule>
         <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000001_C2BD_498c_846E_707D4A372869" name="onePendingPerInvitee">
           <constrainedElement xmi:idref="EAID_D5F3FAC2_C2BD_498c_846E_707D4A372869" />
           <specification xmi:type="uml:OpaqueExpression" xmi:id="EAID_COE000001_C2BD_498c_846E_707D4A372869">
             <body>-- Source: Roles-and-Permissions / Organization Administrator
-inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.organization.invitations-&amp;gt;forAll(i | (i &amp;lt;&amp;gt; self and i.status = InvitationStatus::Pending) implies ((self.invitee &amp;lt;&amp;gt; null implies i.invitee &amp;lt;&amp;gt; self.invitee) and (self.inviteeEmail &amp;lt;&amp;gt; null implies i.inviteeEmail &amp;lt;&amp;gt; self.inviteeEmail)))</body>
+inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.owningOrganization.invitations-&amp;gt;forAll(i | (i &amp;lt;&amp;gt; self and i.status = InvitationStatus::Pending) implies ((self.invitee &amp;lt;&amp;gt; null implies i.invitee &amp;lt;&amp;gt; self.invitee) and (self.inviteeEmail &amp;lt;&amp;gt; null implies i.inviteeEmail &amp;lt;&amp;gt; self.inviteeEmail)))</body>
           </specification>
         </ownedRule>
       </packagedElement>
@@ -533,7 +520,7 @@ inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.o
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_D93DFC4D_DF9F_421a_8419_B6996853E52C-_ownedComment.0" body="The &lt;see cref=&quot;OrganizationMembershipRole&quot; /&gt; assigned to the user within the organization." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000326_DF9F_421a_8419_B6996853E52C" value="1" />
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstBB4A39_3E63_47d2_A534_BE11EB78C85D" association="EAID_1CBB4A39_3E63_47d2_A534_BE11EB78C85D" name="organization" type="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstBB4A39_3E63_47d2_A534_BE11EB78C85D" association="EAID_1CBB4A39_3E63_47d2_A534_BE11EB78C85D" name="owningOrganization" type="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000327__3E63_47d2_A534_BE11EB78C85D" value="1" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstBB4A39_3E63_47d2_A534_BE11EB78C85D-_ownedComment.0" body="References the &lt;see cref=&quot;Organization&quot; /&gt; this &lt;see cref=&quot;OrganizationMember&quot; /&gt; belongs to." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000328__3E63_47d2_A534_BE11EB78C85D" value="1" />
@@ -568,6 +555,11 @@ inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.o
           <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean" />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000336_BE54_4426_9960_6E2B97DF50F5" value="1" />
         </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst55FB64_EDB2_486f_9C94_7029D748659D" association="EAID_5855FB64_EDB2_486f_9C94_7029D748659D" name="owningOrganization" type="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000337__EDB2_486f_9C94_7029D748659D" value="1" />
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst55FB64_EDB2_486f_9C94_7029D748659D-_ownedComment.0" body="The owning Organization." />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000338__EDB2_486f_9C94_7029D748659D" value="1" />
+        </ownedAttribute>
         <ownedComment xmi:type="uml:Comment" xmi:id="EAID_41FE2DA3_5B66_4cff_9341_D07FECDE6F25-_ownedComment.0" body="Holds configurable policy settings for an &lt;see cref=&quot;Organization&quot; /&gt;. Separated from identity data to allow independent auditing of policy changes." />
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="EAID_F3E21A0D_4633_4896_877B_AC59C6182A68" name="Ownership">
@@ -595,6 +587,11 @@ inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.o
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_9CC9375E_16AE_440b_97C6_4E08FD087ABB-_ownedComment.0" body="An abbreviated label used for ownership indicators in diagrams and UI elements (e.g. &quot;THM&quot;, &quot;PWR&quot;)." />
           <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000346_16AE_440b_97C6_4E08FD087ABB" value="1" />
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst466CF4_354D_4070_82A6_21582B4A026D" association="EAID_1E466CF4_354D_4070_82A6_21582B4A026D" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000347__354D_4070_82A6_21582B4A026D" value="1" />
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst466CF4_354D_4070_82A6_21582B4A026D-_ownedComment.0" body="The owning Project." />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000348__354D_4070_82A6_21582B4A026D" value="1" />
         </ownedAttribute>
         <ownedComment xmi:type="uml:Comment" xmi:id="EAID_F3E21A0D_4633_4896_877B_AC59C6182A68-_ownedComment.0" body="Defines a named domain of responsibility within a &lt;see cref=&quot;FunctionalProject&quot; /&gt;. Used in Concurrent Design mode to enforce element-level access control via Owner metadata on SysML v2 elements." />
       </packagedElement>
@@ -635,7 +632,7 @@ inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.o
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstEB1184_1196_4ca1_9B3D_EE872DE05877-_ownedComment.0" body="References the &lt;see cref=&quot;Ownership&quot; /&gt; domains assigned to the invitee on acceptance." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000358__1196_4ca1_9B3D_EE872DE05877" value="*" />
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst8FE704_A41D_4430_85A0_357311157814" association="EAID_658FE704_A41D_4430_85A0_357311157814" name="project" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst8FE704_A41D_4430_85A0_357311157814" association="EAID_658FE704_A41D_4430_85A0_357311157814" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000359__A41D_4430_85A0_357311157814" value="1" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst8FE704_A41D_4430_85A0_357311157814-_ownedComment.0" body="References the &lt;see cref=&quot;FunctionalProject&quot; /&gt; the invitee is invited to join." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000360__A41D_4430_85A0_357311157814" value="1" />
@@ -645,28 +642,28 @@ inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.o
           <constrainedElement xmi:idref="EAID_3EE000BC_D1F2_4b67_AF52_BD9B68F24C66" />
           <specification xmi:type="uml:OpaqueExpression" xmi:id="EAID_COE000000_D1F2_4b67_AF52_BD9B68F24C66">
             <body>-- Source: Roles-and-Permissions / Role Assignment Rule 3
-inv inviteeNotAlreadyMember: (self.status = InvitationStatus::Pending and self.invitee &amp;lt;&amp;gt; null) implies self.project.involves-&amp;gt;forAll(m | m.user &amp;lt;&amp;gt; self.invitee)</body>
+inv inviteeNotAlreadyMember: (self.status = InvitationStatus::Pending and self.invitee &amp;lt;&amp;gt; null) implies self.owningProject.involves-&amp;gt;forAll(m | m.user &amp;lt;&amp;gt; self.invitee)</body>
           </specification>
         </ownedRule>
         <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000001_D1F2_4b67_AF52_BD9B68F24C66" name="onePendingPerInvitee">
           <constrainedElement xmi:idref="EAID_3EE000BC_D1F2_4b67_AF52_BD9B68F24C66" />
           <specification xmi:type="uml:OpaqueExpression" xmi:id="EAID_COE000001_D1F2_4b67_AF52_BD9B68F24C66">
             <body>-- Source: Roles-and-Permissions / Project Administrator
-inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.project.invitations-&amp;gt;forAll(i | (i &amp;lt;&amp;gt; self and i.status = InvitationStatus::Pending) implies ((self.invitee &amp;lt;&amp;gt; null implies i.invitee &amp;lt;&amp;gt; self.invitee) and (self.inviteeEmail &amp;lt;&amp;gt; null implies i.inviteeEmail &amp;lt;&amp;gt; self.inviteeEmail)))</body>
+inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.owningProject.invitations-&amp;gt;forAll(i | (i &amp;lt;&amp;gt; self and i.status = InvitationStatus::Pending) implies ((self.invitee &amp;lt;&amp;gt; null implies i.invitee &amp;lt;&amp;gt; self.invitee) and (self.inviteeEmail &amp;lt;&amp;gt; null implies i.inviteeEmail &amp;lt;&amp;gt; self.inviteeEmail)))</body>
           </specification>
         </ownedRule>
         <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000002_D1F2_4b67_AF52_BD9B68F24C66" name="outsideCollaboratorNotAdministrator">
           <constrainedElement xmi:idref="EAID_3EE000BC_D1F2_4b67_AF52_BD9B68F24C66" />
           <specification xmi:type="uml:OpaqueExpression" xmi:id="EAID_COE000002_D1F2_4b67_AF52_BD9B68F24C66">
             <body>-- Source: Roles-and-Permissions / Role Assignment Rule 9
-inv outsideCollaboratorNotAdministrator: (self.invitee &amp;lt;&amp;gt; null and not self.project.belongsTo.involvedUser-&amp;gt;exists(m | m.user = self.invitee)) implies self.role &amp;lt;&amp;gt; ProjectMemberRole::Administrator</body>
+inv outsideCollaboratorNotAdministrator: (self.invitee &amp;lt;&amp;gt; null and not self.owningProject.owningOrganization.involvedUser-&amp;gt;exists(m | m.user = self.invitee)) implies self.role &amp;lt;&amp;gt; ProjectMemberRole::Administrator</body>
           </specification>
         </ownedRule>
         <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000003_D1F2_4b67_AF52_BD9B68F24C66" name="ownershipsWithinProject">
           <constrainedElement xmi:idref="EAID_3EE000BC_D1F2_4b67_AF52_BD9B68F24C66" />
           <specification xmi:type="uml:OpaqueExpression" xmi:id="EAID_COE000003_D1F2_4b67_AF52_BD9B68F24C66">
             <body>-- Source: Roles-and-Permissions / Role Assignment Rule 4; SSS 5.2.1.3
-inv ownershipsWithinProject: self.ownerships-&amp;gt;forAll(o | self.project.defines-&amp;gt;includes(o))</body>
+inv ownershipsWithinProject: self.ownerships-&amp;gt;forAll(o | self.owningProject.defines-&amp;gt;includes(o))</body>
           </specification>
         </ownedRule>
       </packagedElement>
@@ -683,7 +680,7 @@ inv ownershipsWithinProject: self.ownerships-&amp;gt;forAll(o | self.project.def
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_B6A31EDF_809F_4049_8303_4E3AE43E6EA5-_ownedComment.0" body="The &lt;see cref=&quot;ProjectMemberRole&quot; /&gt; assigned to the user within the project, determining their editing and access permissions." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000364_809F_4049_8303_4E3AE43E6EA5" value="1" />
         </ownedAttribute>
-        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst12861D_9A1C_499c_89F0_F2DC89DF5B72" association="EAID_4F12861D_9A1C_499c_89F0_F2DC89DF5B72" name="isPartOf" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst12861D_9A1C_499c_89F0_F2DC89DF5B72" association="EAID_4F12861D_9A1C_499c_89F0_F2DC89DF5B72" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000365__9A1C_499c_89F0_F2DC89DF5B72" value="1" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst12861D_9A1C_499c_89F0_F2DC89DF5B72-_ownedComment.0" body="References the &lt;see cref=&quot;FunctionalProject&quot; /&gt; this &lt;see cref=&quot;ProjectMember&quot; /&gt; belongs to." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000366__9A1C_499c_89F0_F2DC89DF5B72" value="1" />
@@ -715,7 +712,7 @@ inv outsideCollaboratorNotAdministrator: self.isOutsideCollaborator implies self
           <constrainedElement xmi:idref="EAID_53A7FA71_6123_4130_A368_9A667E896B15" />
           <specification xmi:type="uml:OpaqueExpression" xmi:id="EAID_COE000001_6123_4130_A368_9A667E896B15">
             <body>-- Source: Roles-and-Permissions / Role Assignment Rule 4; SSS 5.2.1.3
-inv ownsWithinProject: self.owns-&amp;gt;forAll(o | self.isPartOf.defines-&amp;gt;includes(o))</body>
+inv ownsWithinProject: self.owns-&amp;gt;forAll(o | self.owningProject.defines-&amp;gt;includes(o))</body>
           </specification>
         </ownedRule>
         <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000002_6123_4130_A368_9A667E896B15" name="partOfOwns">
@@ -732,6 +729,11 @@ inv partOfOwns: self.activeOwnership &amp;lt;&amp;gt; null implies owns-&amp;gt;
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="EAID_8A288F40_F8C6_4f50_9BE9_6C71E11F580E" name="Reply">
         <generalization xmi:type="uml:Generalization" xmi:id="EAID_5DCBA661_65C3_4975_891E_57098A102464" general="EAID_32CCFD62_4451_43d1_A363_FE0EBD5C6B21" />
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst576474_5CDA_4a6c_A55D_49767D9BD746" association="EAID_91576474_5CDA_4a6c_A55D_49767D9BD746" name="owningComment" type="EAID_75DBCBD2_B2F5_4d72_9D5A_7FB22390923B">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000373__5CDA_4a6c_A55D_49767D9BD746" value="1" />
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst576474_5CDA_4a6c_A55D_49767D9BD746-_ownedComment.0" body="The owning Comment." />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000374__5CDA_4a6c_A55D_49767D9BD746" value="1" />
+        </ownedAttribute>
         <ownedComment xmi:type="uml:Comment" xmi:id="EAID_8A288F40_F8C6_4f50_9BE9_6C71E11F580E-_ownedComment.0" body="Represents a specific reply for a specific comment." />
       </packagedElement>
       <packagedElement xmi:type="uml:Class" xmi:id="EAID_EC35D2FB_8E58_4c29_B714_6FD315478D11" name="Review">
@@ -769,6 +771,11 @@ inv partOfOwns: self.activeOwnership &amp;lt;&amp;gt; null implies owns-&amp;gt;
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000385__DC81_4a5d_AF1D_9B3038C4DB0E" />
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst344C12_DC81_4a5d_AF1D_9B3038C4DB0E-_ownedComment.0" body="References the &lt;see cref=&quot;User&quot; /&gt; instances designated as reviewers for this &lt;see cref=&quot;Review&quot; /&gt;." />
           <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000386__DC81_4a5d_AF1D_9B3038C4DB0E" value="*" />
+        </ownedAttribute>
+        <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst5AEC15_F9EE_4eb3_8DF5_7DAD8ECC6517" association="EAID_DE5AEC15_F9EE_4eb3_8DF5_7DAD8ECC6517" name="owningProject" type="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
+          <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000387__F9EE_4eb3_8DF5_7DAD8ECC6517" value="1" />
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst5AEC15_F9EE_4eb3_8DF5_7DAD8ECC6517-_ownedComment.0" body="The owning Project." />
+          <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000388__F9EE_4eb3_8DF5_7DAD8ECC6517" value="1" />
         </ownedAttribute>
         <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_src79CFB9_5D82_4657_8A37_9E08551953ED" aggregation="composite" association="EAID_EB79CFB9_5D82_4657_8A37_9E08551953ED" isOrdered="true" name="comments" type="EAID_75DBCBD2_B2F5_4d72_9D5A_7FB22390923B">
           <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000389__5D82_4657_8A37_9E08551953ED" />
@@ -1635,7 +1642,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				</constraints>
 				<links>
 					<Generalization xmi:id="EAID_05AC2106_E1DB_427b_878F_4F116245C072" start="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A" end="EAID_F332305D_64EC_494a_960C_145ABE5F8E88" />
-					<Association xmi:id="EAID_1CBB4A39_3E63_47d2_A534_BE11EB78C85D" start="EAID_979AADE8_35AE_48ec_B79D_8C0237AF17F7" end="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A" />
+					<Aggregation xmi:id="EAID_1CBB4A39_3E63_47d2_A534_BE11EB78C85D" start="EAID_979AADE8_35AE_48ec_B79D_8C0237AF17F7" end="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A" />
 					<Aggregation xmi:id="EAID_5855FB64_EDB2_486f_9C94_7029D748659D" start="EAID_41FE2DA3_5B66_4cff_9341_D07FECDE6F25" end="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A" />
 					<Aggregation xmi:id="EAID_B1F5ADAB_7C2D_4c3e_BDF8_2F214ED160FA" start="EAID_D5F3FAC2_C2BD_498c_846E_707D4A372869" end="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A" />
 					<Aggregation xmi:id="EAID_FD170BA7_33D8_4537_A515_62559F3C2737" start="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4" end="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A" />
@@ -1668,8 +1675,8 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					</attribute>
 				</attributes>
 				<constraints>
-					<constraint name="inviteeNotAlreadyMember" description="-- Source: Roles-and-Permissions / Role Assignment Rule 2&#xA;inv inviteeNotAlreadyMember: (self.status = InvitationStatus::Pending and self.invitee &amp;lt;&amp;gt; null) implies self.organization.involvedUser-&amp;gt;forAll(m | m.user &amp;lt;&amp;gt; self.invitee)" type="OCL" weight="0,00" status="Approved" />
-					<constraint name="onePendingPerInvitee" description="-- Source: Roles-and-Permissions / Organization Administrator&#xA;inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.organization.invitations-&amp;gt;forAll(i | (i &amp;lt;&amp;gt; self and i.status = InvitationStatus::Pending) implies ((self.invitee &amp;lt;&amp;gt; null implies i.invitee &amp;lt;&amp;gt; self.invitee) and (self.inviteeEmail &amp;lt;&amp;gt; null implies i.inviteeEmail &amp;lt;&amp;gt; self.inviteeEmail)))" type="OCL" weight="0,00" status="Approved" />
+					<constraint name="inviteeNotAlreadyMember" description="-- Source: Roles-and-Permissions / Role Assignment Rule 2&#xA;inv inviteeNotAlreadyMember: (self.status = InvitationStatus::Pending and self.invitee &amp;lt;&amp;gt; null) implies self.owningOrganization.involvedUser-&amp;gt;forAll(m | m.user &amp;lt;&amp;gt; self.invitee)" type="OCL" weight="0,00" status="Approved" />
+					<constraint name="onePendingPerInvitee" description="-- Source: Roles-and-Permissions / Organization Administrator&#xA;inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.owningOrganization.invitations-&amp;gt;forAll(i | (i &amp;lt;&amp;gt; self and i.status = InvitationStatus::Pending) implies ((self.invitee &amp;lt;&amp;gt; null implies i.invitee &amp;lt;&amp;gt; self.invitee) and (self.inviteeEmail &amp;lt;&amp;gt; null implies i.inviteeEmail &amp;lt;&amp;gt; self.inviteeEmail)))" type="OCL" weight="0,00" status="Approved" />
 				</constraints>
 				<links>
 					<Generalization xmi:id="EAID_985A61CE_AB35_4020_95D6_A093C3C16A4C" start="EAID_D5F3FAC2_C2BD_498c_846E_707D4A372869" end="EAID_72EE6CEB_E930_46d0_B87F_46A72856C701" />
@@ -1703,7 +1710,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					</attribute>
 				</attributes>
 				<links>
-					<Association xmi:id="EAID_1CBB4A39_3E63_47d2_A534_BE11EB78C85D" start="EAID_979AADE8_35AE_48ec_B79D_8C0237AF17F7" end="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A" />
+					<Aggregation xmi:id="EAID_1CBB4A39_3E63_47d2_A534_BE11EB78C85D" start="EAID_979AADE8_35AE_48ec_B79D_8C0237AF17F7" end="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A" />
 					<Generalization xmi:id="EAID_2BF58B3C_8148_4704_996F_7E019382E61D" start="EAID_979AADE8_35AE_48ec_B79D_8C0237AF17F7" end="EAID_F332305D_64EC_494a_960C_145ABE5F8E88" />
 					<Association xmi:id="EAID_73CACE14_3DB6_4b52_A371_B1B61CC7F002" start="EAID_F97B463E_1496_417b_A0FD_4AD413AF5156" end="EAID_979AADE8_35AE_48ec_B79D_8C0237AF17F7" />
 				</links>
@@ -1875,10 +1882,10 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					</attribute>
 				</attributes>
 				<constraints>
-					<constraint name="inviteeNotAlreadyMember" description="-- Source: Roles-and-Permissions / Role Assignment Rule 3&#xA;inv inviteeNotAlreadyMember: (self.status = InvitationStatus::Pending and self.invitee &amp;lt;&amp;gt; null) implies self.project.involves-&amp;gt;forAll(m | m.user &amp;lt;&amp;gt; self.invitee)" type="OCL" weight="0,00" status="Approved" />
-					<constraint name="onePendingPerInvitee" description="-- Source: Roles-and-Permissions / Project Administrator&#xA;inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.project.invitations-&amp;gt;forAll(i | (i &amp;lt;&amp;gt; self and i.status = InvitationStatus::Pending) implies ((self.invitee &amp;lt;&amp;gt; null implies i.invitee &amp;lt;&amp;gt; self.invitee) and (self.inviteeEmail &amp;lt;&amp;gt; null implies i.inviteeEmail &amp;lt;&amp;gt; self.inviteeEmail)))" type="OCL" weight="0,00" status="Approved" />
-					<constraint name="outsideCollaboratorNotAdministrator" description="-- Source: Roles-and-Permissions / Role Assignment Rule 9&#xA;inv outsideCollaboratorNotAdministrator: (self.invitee &amp;lt;&amp;gt; null and not self.project.belongsTo.involvedUser-&amp;gt;exists(m | m.user = self.invitee)) implies self.role &amp;lt;&amp;gt; ProjectMemberRole::Administrator" type="OCL" weight="0,00" status="Approved" />
-					<constraint name="ownershipsWithinProject" description="-- Source: Roles-and-Permissions / Role Assignment Rule 4; SSS 5.2.1.3&#xA;inv ownershipsWithinProject: self.ownerships-&amp;gt;forAll(o | self.project.defines-&amp;gt;includes(o))" type="OCL" weight="0,00" status="Approved" />
+					<constraint name="inviteeNotAlreadyMember" description="-- Source: Roles-and-Permissions / Role Assignment Rule 3&#xA;inv inviteeNotAlreadyMember: (self.status = InvitationStatus::Pending and self.invitee &amp;lt;&amp;gt; null) implies self.owningProject.involves-&amp;gt;forAll(m | m.user &amp;lt;&amp;gt; self.invitee)" type="OCL" weight="0,00" status="Approved" />
+					<constraint name="onePendingPerInvitee" description="-- Source: Roles-and-Permissions / Project Administrator&#xA;inv onePendingPerInvitee: self.status = InvitationStatus::Pending implies self.owningProject.invitations-&amp;gt;forAll(i | (i &amp;lt;&amp;gt; self and i.status = InvitationStatus::Pending) implies ((self.invitee &amp;lt;&amp;gt; null implies i.invitee &amp;lt;&amp;gt; self.invitee) and (self.inviteeEmail &amp;lt;&amp;gt; null implies i.inviteeEmail &amp;lt;&amp;gt; self.inviteeEmail)))" type="OCL" weight="0,00" status="Approved" />
+					<constraint name="outsideCollaboratorNotAdministrator" description="-- Source: Roles-and-Permissions / Role Assignment Rule 9&#xA;inv outsideCollaboratorNotAdministrator: (self.invitee &amp;lt;&amp;gt; null and not self.owningProject.owningOrganization.involvedUser-&amp;gt;exists(m | m.user = self.invitee)) implies self.role &amp;lt;&amp;gt; ProjectMemberRole::Administrator" type="OCL" weight="0,00" status="Approved" />
+					<constraint name="ownershipsWithinProject" description="-- Source: Roles-and-Permissions / Role Assignment Rule 4; SSS 5.2.1.3&#xA;inv ownershipsWithinProject: self.ownerships-&amp;gt;forAll(o | self.owningProject.defines-&amp;gt;includes(o))" type="OCL" weight="0,00" status="Approved" />
 				</constraints>
 				<links>
 					<Association xmi:id="EAID_16EB1184_1196_4ca1_9B3D_EE872DE05877" start="EAID_3EE000BC_D1F2_4b67_AF52_BD9B68F24C66" end="EAID_F3E21A0D_4633_4896_877B_AC59C6182A68" />
@@ -1929,7 +1936,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				</attributes>
 				<constraints>
 					<constraint name="outsideCollaboratorNotAdministrator" description="-- Source: Roles-and-Permissions / Role Assignment Rule 9&#xA;inv outsideCollaboratorNotAdministrator: self.isOutsideCollaborator implies self.role &amp;lt;&amp;gt; ProjectMemberRole::Administrator" type="OCL" weight="0,00" status="Approved" />
-					<constraint name="ownsWithinProject" description="-- Source: Roles-and-Permissions / Role Assignment Rule 4; SSS 5.2.1.3&#xA;inv ownsWithinProject: self.owns-&amp;gt;forAll(o | self.isPartOf.defines-&amp;gt;includes(o))" type="OCL" weight="0,00" status="Approved" />
+					<constraint name="ownsWithinProject" description="-- Source: Roles-and-Permissions / Role Assignment Rule 4; SSS 5.2.1.3&#xA;inv ownsWithinProject: self.owns-&amp;gt;forAll(o | self.owningProject.defines-&amp;gt;includes(o))" type="OCL" weight="0,00" status="Approved" />
 					<constraint name="partOfOwns" description="-- Source: Roles-and-Permissions / Role Assignment Rule 5; SSS-PT-UI-256&#xA;inv partOfOwns: self.activeOwnership &amp;lt;&amp;gt; null implies owns-&amp;gt;includes(self.activeOwnership)" type="OCL" weight="0,00" status="Approved" />
 				</constraints>
 				<links>
@@ -3292,12 +3299,12 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The owning Project." />
 					<xrefs />
 					<tags />
 				</target>
 				<model ea_localid="335" />
-				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Bi-Directional" />
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
@@ -3395,12 +3402,12 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The owning Review." />
 					<xrefs />
 					<tags />
 				</target>
 				<model ea_localid="331" />
-				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Bi-Directional" />
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
@@ -3429,12 +3436,12 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The owning Comment." />
 					<xrefs />
 					<tags />
 				</target>
 				<model ea_localid="332" />
-				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Bi-Directional" />
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
@@ -3458,7 +3465,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				</source>
 				<target xmi:idref="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
 					<model ea_localid="545" type="Class" name="Organization" />
-					<role name="belongsTo" visibility="Public" targetScope="instance" />
+					<role name="owningOrganization" visibility="Public" targetScope="instance" />
 					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
@@ -3472,7 +3479,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="0..*" lt="+projects" rb="1" rt="+belongsTo" />
+				<labels lb="0..*" lt="+projects" rb="1" rt="+owningOrganization" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3497,12 +3504,12 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The owning Project." />
 					<xrefs />
 					<tags />
 				</target>
 				<model ea_localid="328" />
-				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Bi-Directional" />
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
@@ -3526,7 +3533,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				</source>
 				<target xmi:idref="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
 					<model ea_localid="544" type="Class" name="FunctionalProject" />
-					<role name="isPartOf" visibility="Public" targetScope="instance" />
+					<role name="owningProject" visibility="Public" targetScope="instance" />
 					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
@@ -3540,7 +3547,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="0..*" lt="+involves" rb="1" rt="+isPartOf" />
+				<labels lb="0..*" lt="+involves" rb="1" rt="+owningProject" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3560,7 +3567,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				</source>
 				<target xmi:idref="EAID_43856BB1_BCE1_489a_B521_BE9277F760A4">
 					<model ea_localid="544" type="Class" name="FunctionalProject" />
-					<role name="project" visibility="Public" targetScope="instance" />
+					<role name="owningProject" visibility="Public" targetScope="instance" />
 					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
@@ -3574,7 +3581,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="0..*" lt="+invitations" rb="1" rt="+project" />
+				<labels lb="0..*" lt="+invitations" rb="1" rt="+owningProject" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3599,12 +3606,12 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The owning Project." />
 					<xrefs />
 					<tags />
 				</target>
 				<model ea_localid="349" />
-				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Bi-Directional" />
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
@@ -3633,12 +3640,12 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The owning Project." />
 					<xrefs />
 					<tags />
 				</target>
 				<model ea_localid="326" />
-				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Bi-Directional" />
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
@@ -3826,7 +3833,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					<role name="involvedUser" visibility="Public" targetScope="instance" />
 					<type multiplicity="1..*" aggregation="none" containment="Unspecified" />
 					<constraints />
-					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;" />
 					<documentation value="References the &lt;see cref=&quot;OrganizationMember&quot; /&gt; record." />
 					<xrefs />
@@ -3834,22 +3841,21 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				</source>
 				<target xmi:idref="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
 					<model ea_localid="545" type="Class" name="Organization" />
-					<role name="organization" visibility="Public" targetScope="instance" />
-					<type multiplicity="1" aggregation="none" containment="Unspecified" />
+					<role name="owningOrganization" visibility="Public" targetScope="instance" />
+					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
 					<constraints />
-					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
-					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;" />
+					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
 					<documentation value="References the &lt;see cref=&quot;Organization&quot; /&gt; this &lt;see cref=&quot;OrganizationMember&quot; /&gt; belongs to." />
 					<xrefs />
 					<tags />
 				</target>
 				<model ea_localid="324" />
-				<properties ea_type="Association" direction="Bi-Directional" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Bi-Directional" />
 				<modifiers isRoot="false" isLeaf="false" />
-				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="1..*" lt="+involvedUser" rb="1" rt="+organization" />
+				<labels lb="1..*" lt="+involvedUser" rb="1" rt="+owningOrganization" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3874,12 +3880,12 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The owning Organization." />
 					<xrefs />
 					<tags />
 				</target>
 				<model ea_localid="323" />
-				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Bi-Directional" />
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
@@ -3903,7 +3909,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				</source>
 				<target xmi:idref="EAID_1BC244EB_A57C_4674_AA77_844B78CFD11A">
 					<model ea_localid="545" type="Class" name="Organization" />
-					<role name="organization" visibility="Public" targetScope="instance" />
+					<role name="owningOrganization" visibility="Public" targetScope="instance" />
 					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
@@ -3917,7 +3923,7 @@ inv uniqueExternalIdentifier: User.allInstances()-&amp;gt;isUnique(u | u.externa
 				<modifiers isRoot="false" isLeaf="false" />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="0..*" lt="+invitations" rb="1" rt="+organization" />
+				<labels lb="0..*" lt="+invitations" rb="1" rt="+owningOrganization" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
