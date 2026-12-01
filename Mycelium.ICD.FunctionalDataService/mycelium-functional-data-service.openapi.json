@@ -2977,6 +2977,11 @@
             "description": "Gets or sets the number of approval(s) required before being allowed to merge a Branch.",
             "minimum": 0
           },
+          "owningProject": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the FunctionalProject."
+          },
           "defaultReviewers": {
             "type": "array",
             "items": {
@@ -2992,6 +2997,7 @@
           "mergeAllowedFor",
           "minimumRequiredApprovals",
           "name",
+          "owningProject",
           "reviewRequired"
         ],
         "additionalProperties": false
@@ -3052,6 +3058,11 @@
             "format": "uuid",
             "description": "The Guid of the SysML v2 model element this comment is attached to in the Concurrent Server."
           },
+          "owningReview": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the Review."
+          },
           "replies": {
             "type": "array",
             "items": {
@@ -3065,6 +3076,7 @@
         "required": [
           "@type",
           "content",
+          "owningReview",
           "status",
           "targetElementId"
         ],
@@ -3127,6 +3139,11 @@
             "type": "string",
             "format": "uuid",
             "description": "The Guid of the SysML v2 model element this comment is attached to in the Concurrent Server."
+          },
+          "owningReview": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the Review."
           },
           "replies": {
             "type": "array",
@@ -3243,7 +3260,7 @@
             },
             "description": "Collects all preferences created and shared by users, to create common custom views."
           },
-          "belongsTo": {
+          "owningOrganization": {
             "type": "string",
             "format": "uuid",
             "description": "Identifies the Organization."
@@ -3290,12 +3307,12 @@
         },
         "required": [
           "@type",
-          "belongsTo",
           "currentMode",
           "description",
           "engineeringProjectId",
           "lifecycle",
           "name",
+          "owningOrganization",
           "policy",
           "sharedPreferences",
           "visibility"
@@ -3374,7 +3391,7 @@
             },
             "description": "Collects all preferences created and shared by users, to create common custom views."
           },
-          "belongsTo": {
+          "owningOrganization": {
             "type": "string",
             "format": "uuid",
             "description": "Identifies the Organization."
@@ -3470,6 +3487,12 @@
           "allowVersionBranching": {
             "type": "boolean",
             "description": "Asserts that the branching system for the version control is allowed or not."
+          },
+          "owningProject": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the FunctionalProject.",
+            "readOnly": true
           }
         },
         "required": [
@@ -3642,7 +3665,7 @@
             "$ref": "#/components/schemas/OrganizationMembershipRole",
             "description": "The OrganizationMembershipRole granted to the invitee on acceptance."
           },
-          "organization": {
+          "owningOrganization": {
             "type": "string",
             "format": "uuid",
             "description": "Identifies the Organization."
@@ -3650,7 +3673,7 @@
         },
         "required": [
           "@type",
-          "organization",
+          "owningOrganization",
           "role"
         ],
         "additionalProperties": false
@@ -3697,7 +3720,7 @@
             "$ref": "#/components/schemas/OrganizationMembershipRole",
             "description": "The OrganizationMembershipRole assigned to the user within the organization."
           },
-          "organization": {
+          "owningOrganization": {
             "type": "string",
             "format": "uuid",
             "description": "Identifies the Organization."
@@ -3710,7 +3733,7 @@
         },
         "required": [
           "@type",
-          "organization",
+          "owningOrganization",
           "role",
           "user"
         ],
@@ -3760,7 +3783,7 @@
             "$ref": "#/components/schemas/OrganizationMembershipRole",
             "description": "The OrganizationMembershipRole assigned to the user within the organization."
           },
-          "organization": {
+          "owningOrganization": {
             "type": "string",
             "format": "uuid",
             "description": "Identifies the Organization."
@@ -3911,13 +3934,19 @@
           "grantReadOnlyViewForAudit": {
             "type": "boolean",
             "description": "When true, grants the Organization Administrator implicit read-only access to all projects in the organization for audit purposes."
+          },
+          "owningOrganization": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the Organization."
           }
         },
         "required": [
           "@type",
           "allowProjectCreation",
           "defaultProjectLifecycleOnCreate",
-          "grantReadOnlyViewForAudit"
+          "grantReadOnlyViewForAudit",
+          "owningOrganization"
         ],
         "additionalProperties": false
       },
@@ -3972,6 +4001,11 @@
           "grantReadOnlyViewForAudit": {
             "type": "boolean",
             "description": "When true, grants the Organization Administrator implicit read-only access to all projects in the organization for audit purposes."
+          },
+          "owningOrganization": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the Organization."
           }
         },
         "additionalProperties": false
@@ -4030,6 +4064,11 @@
             "type": "string",
             "format": "uuid",
             "description": "Gets the engineering metadata definition that has to be mapped to replicate the Ownership on the concurrent server."
+          },
+          "owningProject": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the FunctionalProject."
           }
         },
         "required": [
@@ -4037,6 +4076,7 @@
           "description",
           "engineeringMetadataId",
           "name",
+          "owningProject",
           "shortName"
         ],
         "additionalProperties": false
@@ -4097,6 +4137,11 @@
             "type": "string",
             "format": "uuid",
             "description": "Gets the engineering metadata definition that has to be mapped to replicate the Ownership on the concurrent server."
+          },
+          "owningProject": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the FunctionalProject."
           }
         },
         "additionalProperties": false
@@ -4169,7 +4214,7 @@
             "$ref": "#/components/schemas/ProjectMemberRole",
             "description": "The ProjectMemberRole granted to the invitee on acceptance."
           },
-          "project": {
+          "owningProject": {
             "type": "string",
             "format": "uuid",
             "description": "Identifies the FunctionalProject."
@@ -4185,7 +4230,7 @@
         },
         "required": [
           "@type",
-          "project",
+          "owningProject",
           "role"
         ],
         "additionalProperties": false
@@ -4247,7 +4292,7 @@
             "description": "Asserts that the current ProjectMember is part of an external Organization than the related FunctionalProject owner. Derived from the user's organization memberships.",
             "readOnly": true
           },
-          "isPartOf": {
+          "owningProject": {
             "type": "string",
             "format": "uuid",
             "description": "Identifies the FunctionalProject."
@@ -4273,7 +4318,7 @@
         },
         "required": [
           "@type",
-          "isPartOf",
+          "owningProject",
           "role",
           "user"
         ],
@@ -4328,7 +4373,7 @@
             "description": "Asserts that the current ProjectMember is part of an external Organization than the related FunctionalProject owner. Derived from the user's organization memberships.",
             "readOnly": true
           },
-          "isPartOf": {
+          "owningProject": {
             "type": "string",
             "format": "uuid",
             "description": "Identifies the FunctionalProject."
@@ -4426,11 +4471,17 @@
             "type": "string",
             "format": "uuid",
             "description": "Identifies the quoted Message, which is either a Comment or a Reply."
+          },
+          "owningComment": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the Comment."
           }
         },
         "required": [
           "@type",
-          "content"
+          "content",
+          "owningComment"
         ],
         "additionalProperties": false
       },
@@ -4482,6 +4533,11 @@
             "type": "string",
             "format": "uuid",
             "description": "Identifies the quoted Message, which is either a Comment or a Reply."
+          },
+          "owningComment": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the Comment."
           }
         },
         "additionalProperties": false
@@ -4546,6 +4602,11 @@
             "type": "string",
             "description": "Gets or sets the description of the current Review."
           },
+          "owningProject": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the FunctionalProject."
+          },
           "reviewers": {
             "type": "array",
             "items": {
@@ -4567,6 +4628,7 @@
         "required": [
           "@type",
           "description",
+          "owningProject",
           "sourceBranchId",
           "status",
           "targetBranchId",
@@ -4635,6 +4697,11 @@
           "description": {
             "type": "string",
             "description": "Gets or sets the description of the current Review."
+          },
+          "owningProject": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Identifies the FunctionalProject."
           },
           "reviewers": {
             "type": "array",
