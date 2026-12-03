@@ -2921,7 +2921,7 @@
             "const": "BranchProtectionRule",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -2992,6 +2992,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "engineeringBranchId",
           "mergeAllowedFor",
@@ -3011,7 +3012,7 @@
             "const": "Comment",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -3074,6 +3075,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "content",
           "owningReview",
@@ -3089,14 +3091,12 @@
           "@type": {
             "type": "string",
             "const": "Comment",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -3155,6 +3155,10 @@
             "description": "Identifies each Reply, each of which has its own routes."
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "CommentStatus": {
@@ -3199,7 +3203,7 @@
             "const": "FunctionalProject",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -3306,6 +3310,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "currentMode",
           "description",
@@ -3326,14 +3331,12 @@
           "@type": {
             "type": "string",
             "const": "FunctionalProject",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -3436,6 +3439,10 @@
             "$ref": "#/components/schemas/FunctionalProjectPolicy"
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "FunctionalProjectPolicy": {
@@ -3447,7 +3454,7 @@
             "const": "FunctionalProjectPolicy",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -3496,6 +3503,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "allowAutoNamespaceImport",
           "allowAutoPublishMode",
@@ -3522,7 +3530,7 @@
             "const": "Organization",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -3590,6 +3598,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "description",
           "name",
@@ -3606,7 +3615,7 @@
             "const": "OrganizationInvitation",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -3672,6 +3681,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "owningOrganization",
           "role"
@@ -3687,7 +3697,7 @@
             "const": "OrganizationMember",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -3732,6 +3742,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "owningOrganization",
           "role",
@@ -3746,14 +3757,12 @@
           "@type": {
             "type": "string",
             "const": "OrganizationMember",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -3794,6 +3803,10 @@
             "description": "Identifies the User."
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "OrganizationMembershipRole": {
@@ -3812,14 +3825,12 @@
           "@type": {
             "type": "string",
             "const": "Organization",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -3883,6 +3894,10 @@
             "description": "Identifies each FunctionalProject, each of which has its own routes."
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "OrganizationPolicy": {
@@ -3894,7 +3909,7 @@
             "const": "OrganizationPolicy",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -3942,6 +3957,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "allowProjectCreation",
           "defaultProjectLifecycleOnCreate",
@@ -3957,14 +3973,12 @@
           "@type": {
             "type": "string",
             "const": "OrganizationPolicy",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -4008,6 +4022,10 @@
             "description": "Identifies the Organization."
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "Ownership": {
@@ -4019,7 +4037,7 @@
             "const": "Ownership",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -4072,6 +4090,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "description",
           "engineeringMetadataId",
@@ -4088,14 +4107,12 @@
           "@type": {
             "type": "string",
             "const": "Ownership",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -4144,6 +4161,10 @@
             "description": "Identifies the FunctionalProject."
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "ProjectInvitation": {
@@ -4155,7 +4176,7 @@
             "const": "ProjectInvitation",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -4229,6 +4250,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "owningProject",
           "role"
@@ -4254,7 +4276,7 @@
             "const": "ProjectMember",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -4317,6 +4339,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "owningProject",
           "role",
@@ -4331,14 +4354,12 @@
           "@type": {
             "type": "string",
             "const": "ProjectMember",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -4397,6 +4418,10 @@
             "description": "Identifies the User."
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "ProjectMemberRole": {
@@ -4434,7 +4459,7 @@
             "const": "Reply",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -4479,6 +4504,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "content",
           "owningComment"
@@ -4492,14 +4518,12 @@
           "@type": {
             "type": "string",
             "const": "Reply",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -4540,6 +4564,10 @@
             "description": "Identifies the Comment."
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "Review": {
@@ -4551,7 +4579,7 @@
             "const": "Review",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -4626,6 +4654,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "description",
           "owningProject",
@@ -4643,14 +4672,12 @@
           "@type": {
             "type": "string",
             "const": "Review",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -4721,6 +4748,10 @@
             "description": "Identifies each Comment, each of which has its own routes."
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       },
       "ReviewStatus": {
@@ -4828,7 +4859,7 @@
             "const": "User",
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
@@ -4900,6 +4931,7 @@
           }
         },
         "required": [
+          "@id",
           "@type",
           "email",
           "isPartOfOrganizations",
@@ -4916,14 +4948,12 @@
           "@type": {
             "type": "string",
             "const": "User",
-            "readOnly": true,
             "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
           },
-          "id": {
+          "@id": {
             "type": "string",
             "format": "uuid",
-            "description": "Represents the unique identifier that allow entity identification.",
-            "readOnly": true
+            "description": "Represents the unique identifier that allow entity identification."
           },
           "createdOn": {
             "type": "string",
@@ -4991,6 +5021,10 @@
             "minItems": 1
           }
         },
+        "required": [
+          "@id",
+          "@type"
+        ],
         "additionalProperties": false
       }
     },
