@@ -4,7 +4,7 @@
     "title": "Mycelium Fabric — Functional Data Service API",
     "version": "0.4.1",
     "summary": "Platform data surrounding a SysML v2 model: organizations, projects, membership, ownership and reviews.",
-    "description": "The REST surface of the Mycelium Fabric Functional Data Service: the platform data\nthat surrounds a SysML v2 model, rather than the model itself. Projects, branches, commits and model\nelements belong to the Concurrent Server and are reached through the OMG Systems Modelling API; a\nreference held here to anything on that side is an identifier, never embedded content.\n\nGenerated from the Enterprise Architect model `SysML2_Software_Architecture.qea`, in which every\noperation is a `«route»` on an `«apiModule»` class. Six conventions follow from that and are not\nvisible in the paths:\n\n- **Authentication and authorization happen at the edge.** Every request passes an nginx\n  `auth_request` subrequest to `/internal/auth`, which answers 200, 401 or 403 and stamps the\n  resolved account onto the request it allows. No operation below declares 401 or 403, because the\n  gate produces them for all of them uniformly, and no operation takes a current-user parameter.\n- **A body never nests a composed child that has routes of its own.** A project body carries no\n  members, ownerships, reviews or protection rules; each is created and deleted through its own\n  path. The one exception is a project's policy, which has no routes and is therefore nested.\n- **Every response carrying model data is a flat array of `Thing`**, discriminated by `@type`, so\n  a client deserialises every read and write the same way. A single resource arrives as a\n  one-element array.\n- **A read can widen to the graph around it.** Every `GET` returning model data accepts\n  `includeReferenced` and `includeComposed`. With neither set the array holds only the requested\n  resources; with either it holds them first and then everything they reference and/or compose,\n  each once.\n- **Every failure carries an `Error`**, the body defined by the OMG Systems Modeling API PSM, so a\n  client reads errors from either server identically.\n- **Server-assigned values are `readOnly`.** The audit stamps and every attribute modelled\n  `«managed»` are omitted from request bodies and present in responses. An identifier may be\n  assigned by the client, so that one request can create several Things that reference each\n  other; otherwise the server assigns it. A `PATCH` body is partial, so it is described by a\n  separate `…Patch` schema with nothing required.\n\nCollections are unpaged, deliberately: the expected volumes do not warrant it.\n\nOperations carry `x-satisfies`, listing the Software System Specification requirements they\nimplement. Seventeen of the fifty-five have none, which is accurate rather than an omission: the\nspecification does not cover reviews, comments or the revocation of an invitation, and the gate,\nsession and policy-read operations are architectural.",
+    "description": "The REST surface of the Mycelium Fabric Functional Data Service: the platform data\nthat surrounds a SysML v2 model, rather than the model itself. Projects, branches, commits and model\nelements belong to the Concurrent Server and are reached through the OMG Systems Modelling API; a\nreference held here to anything on that side is an identifier, never embedded content.\n\nGenerated from the Enterprise Architect model `SysML2_Software_Architecture.qea`, in which every\noperation is a `«route»` on an `«apiModule»` class. Six conventions follow from that and are not\nvisible in the paths:\n\n- **Authentication and authorization are uniform.** Every route here validates the bearer token\n  itself and resolves the requesting account from it, so no operation takes a current-user\n  parameter, and none declares 401 or 403 because any of them can answer either. `/internal/auth`\n  is not part of that: it is the nginx `auth_request` target that checks a request bound for the\n  Concurrent Server before it is forwarded there, and it is never invoked for the routes below.\n- **A body never nests a composed child that has routes of its own.** A project body carries no\n  members, ownerships, reviews or protection rules; each is created and deleted through its own\n  path. The one exception is a project's policy, which has no routes and is therefore nested.\n- **Every response carrying model data is a flat array of `Thing`**, discriminated by `@type`, so\n  a client deserialises every read and write the same way. A single resource arrives as a\n  one-element array.\n- **A read can widen to the graph around it.** Every `GET` returning model data accepts\n  `includeReferenced` and `includeComposed`. With neither set the array holds only the requested\n  resources; with either it holds them first and then everything they reference and/or compose,\n  each once.\n- **Every failure carries an `Error`**, the body defined by the OMG Systems Modeling API PSM, so a\n  client reads errors from either server identically.\n- **Server-assigned values are `readOnly`.** The audit stamps and every attribute modelled\n  `«managed»` are omitted from request bodies and present in responses. An identifier may be\n  assigned by the client, so that one request can create several Things that reference each\n  other; otherwise the server assigns it. A `PATCH` body is partial, so it is described by a\n  separate `…Patch` schema with nothing required.\n\nCollections are unpaged, deliberately: the expected volumes do not warrant it.\n\nOperations carry `x-satisfies`, listing the Software System Specification requirements they\nimplement. Seventeen of the fifty-five have none, which is accurate rather than an omission: the\nspecification does not cover reviews, comments or the revocation of an invitation, and the gate,\nsession and policy-read operations are architectural.",
     "x-mycelium-version": "0.4.1",
     "x-mycelium-packageId": "Mycelium.ICD.FunctionalDataService",
     "x-mycelium-releaseDate": "2026-12-03"
@@ -28,7 +28,7 @@
   "tags": [
     {
       "name": "Auth",
-      "description": "The nginx auth_request target, answering 200, 401 or 403 and stamping the resolved account onto the request it allows."
+      "description": "The nginx auth_request target guarding the Concurrent Server, answering 200, 401 or 403 and stamping the resolved account onto the request it forwards."
     },
     {
       "name": "Session",
@@ -63,6 +63,7 @@
           "Auth"
         ],
         "summary": "Check access",
+        "description": "Authenticates and authorises a request bound for the Concurrent Server, before nginx forwards it there. It is never invoked ahead of a request to any other route in this document, each of which checks its own requests.",
         "x-internal": true,
         "parameters": [
           {
@@ -2841,7 +2842,7 @@
         "type": "http",
         "scheme": "bearer",
         "bearerFormat": "JWT",
-        "description": "An access token issued by the identity provider the deployment is configured against. The gate validates it; no service below sees a credential."
+        "description": "An access token issued by the identity provider the deployment is configured against, validated by this service on every request."
       }
     },
     "responses": {
@@ -4771,7 +4772,7 @@
         "properties": {
           "Account": {
             "$ref": "#/components/schemas/User",
-            "description": "The account the request is authenticated as, resolved from the identity the gate stamped."
+            "description": "The account the request is authenticated as, resolved from its bearer token."
           },
           "PushAvailable": {
             "type": "boolean",
