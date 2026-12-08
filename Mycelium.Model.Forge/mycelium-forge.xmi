@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<xmi:XMI xmlns:uml="http://www.omg.org/spec/UML/20161101" xmlns:Mycelium="http://www.sparxsystems.com/profiles/Mycelium/1.1" xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmlns:mofext="http://www.omg.org/spec/MOF/20131001">
+<xmi:XMI xmlns:uml="http://www.omg.org/spec/UML/20161101" xmlns:Mycelium="http://www.sparxsystems.com/profiles/Mycelium/1.1" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
   <xmi:documentation xmi:type="xmi:Documentation" exporter="Enterprise Architect" exporterID="1704" exporterVersion="6.5" />
   <uml:Model xmi:type="uml:Model" name="mycelium-forge">
     <packagedElement xmi:type="uml:Package" xmi:id="EAPK_30A684F4_E37F_453c_B99D_A9C71B00B06E" name="Forge">
@@ -64,6 +64,21 @@
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_FC25FA96_6C00_4738_9CBB_1098F0AE6CD3-_ownedComment.0" body="Assertion that the invitation is for the target Account to become a Package MAINTAINER." />
           </ownedLiteral>
         </packagedElement>
+        <packagedElement xmi:type="uml:Enumeration" xmi:id="EAID_6E741D82_E1D6_411c_B233_6BD9C410C494" name="QualityCheckStatusKind">
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_6E741D82_E1D6_411c_B233_6BD9C410C494-_ownedComment.0" body="The lifecycle state of a QualityCheck." />
+          <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EAID_BA0752CE_3D91_4538_9DD6_C9FF8863865F" name="PENDING">
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_BA0752CE_3D91_4538_9DD6_C9FF8863865F-_ownedComment.0" body="Assertion that the QualityCheck is scheduled but has not started." />
+          </ownedLiteral>
+          <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EAID_C7102652_8EB4_44de_B572_54926997025E" name="RUNNING">
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_C7102652_8EB4_44de_B572_54926997025E-_ownedComment.0" body="Assertion that the QualityCheck is executing." />
+          </ownedLiteral>
+          <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EAID_FCFF2855_369B_45bd_B9A8_470549D2CA50" name="PASSED">
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_FCFF2855_369B_45bd_B9A8_470549D2CA50-_ownedComment.0" body="Assertion that the QualityCheck completed and the PackageVersion satisfied it." />
+          </ownedLiteral>
+          <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EAID_54DDF55E_7057_49d1_AAF4_839A5400E5E8" name="FAILED">
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_54DDF55E_7057_49d1_AAF4_839A5400E5E8-_ownedComment.0" body="Assertion that the QualityCheck completed and the PackageVersion did not satisfy it." />
+          </ownedLiteral>
+        </packagedElement>
         <packagedElement xmi:type="uml:Enumeration" xmi:id="EAID_9A028E25_FC70_4657_AB28_7A637060D7AA" name="ScopeStatusKind">
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_9A028E25_FC70_4657_AB28_7A637060D7AA-_ownedComment.0" body="Enumeration Datatype that specifies whether a Scope is active or inactive (deactivated)" />
           <ownedLiteral xmi:type="uml:EnumerationLiteral" xmi:id="EAID_5DBB9C36_594E_41db_A8B4_2D533FE6AD5F" name="ACTIVE">
@@ -123,26 +138,34 @@
           <memberEnd xmi:idref="EAID_src9C4D7E_699A_49fc_BE86_9A2E5D20D293" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src9C4D7E_699A_49fc_BE86_9A2E5D20D293" association="EAID_179C4D7E_699A_49fc_BE86_9A2E5D20D293" name="owner" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000059__699A_49fc_BE86_9A2E5D20D293" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src9C4D7E_699A_49fc_BE86_9A2E5D20D293-_ownedComment.0" body="The Account that owns the APIKey and on whose behalf it acts." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000060__699A_49fc_BE86_9A2E5D20D293" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_8BF552D7_FD16_4883_8758_17E13BC36BCC">
           <memberEnd xmi:idref="EAID_dstF552D7_FD16_4883_8758_17E13BC36BCC" />
           <memberEnd xmi:idref="EAID_srcF552D7_FD16_4883_8758_17E13BC36BCC" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcF552D7_FD16_4883_8758_17E13BC36BCC" association="EAID_8BF552D7_FD16_4883_8758_17E13BC36BCC" name="owner" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcF552D7_FD16_4883_8758_17E13BC36BCC" association="EAID_8BF552D7_FD16_4883_8758_17E13BC36BCC" name="owner" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000169__FD16_4883_8758_17E13BC36BCC" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcF552D7_FD16_4883_8758_17E13BC36BCC-_ownedComment.0" body="The Account that sent, and owns, the PackageInvitation." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000170__FD16_4883_8758_17E13BC36BCC" value="1" />
+          </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_F1A7266E_3349_4e94_A354_31A96E27C26C">
           <memberEnd xmi:idref="EAID_dstA7266E_3349_4e94_A354_31A96E27C26C" />
           <memberEnd xmi:idref="EAID_srcA7266E_3349_4e94_A354_31A96E27C26C" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcA7266E_3349_4e94_A354_31A96E27C26C" association="EAID_F1A7266E_3349_4e94_A354_31A96E27C26C" name="owner" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000121__3349_4e94_A354_31A96E27C26C" value="1" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000122__3349_4e94_A354_31A96E27C26C" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000133__3349_4e94_A354_31A96E27C26C" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcA7266E_3349_4e94_A354_31A96E27C26C-_ownedComment.0" body="The Account that sent, and owns, the OrganizationInvitation." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000134__3349_4e94_A354_31A96E27C26C" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_39B7D7E0_93F9_4e97_A343_767C3B6CBC21">
           <memberEnd xmi:idref="EAID_dstB7D7E0_93F9_4e97_A343_767C3B6CBC21" />
           <memberEnd xmi:idref="EAID_srcB7D7E0_93F9_4e97_A343_767C3B6CBC21" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcB7D7E0_93F9_4e97_A343_767C3B6CBC21" association="EAID_39B7D7E0_93F9_4e97_A343_767C3B6CBC21" type="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01">
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcB7D7E0_93F9_4e97_A343_767C3B6CBC21" association="EAID_39B7D7E0_93F9_4e97_A343_767C3B6CBC21" name="joinedOrganization" type="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000015__93F9_4e97_A343_767C3B6CBC21" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcB7D7E0_93F9_4e97_A343_767C3B6CBC21-_ownedComment.0" body="The Organizations this Account is a member of." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000016__93F9_4e97_A343_767C3B6CBC21" value="*" />
           </ownedEnd>
         </packagedElement>
@@ -151,29 +174,34 @@
           <memberEnd xmi:idref="EAID_src10BE38_3F02_4f31_AB54_D3C754FAC7FE" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src10BE38_3F02_4f31_AB54_D3C754FAC7FE" association="EAID_4010BE38_3F02_4f31_AB54_D3C754FAC7FE" name="maintainedPackage" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000017__3F02_4f31_AB54_D3C754FAC7FE" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src10BE38_3F02_4f31_AB54_D3C754FAC7FE-_ownedComment.0" body="The Packages for which this Account is one of the maintainers." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000018__3F02_4f31_AB54_D3C754FAC7FE" value="*" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_42018175_11F9_4022_84DE_4FA17FC3D3B2">
           <memberEnd xmi:idref="EAID_dst018175_11F9_4022_84DE_4FA17FC3D3B2" />
           <memberEnd xmi:idref="EAID_src018175_11F9_4022_84DE_4FA17FC3D3B2" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src018175_11F9_4022_84DE_4FA17FC3D3B2" association="EAID_42018175_11F9_4022_84DE_4FA17FC3D3B2" name="organizationInvitation" type="EAID_308123F2_0EF0_4cca_B5D2_ED4A358E022B">
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src018175_11F9_4022_84DE_4FA17FC3D3B2" association="EAID_42018175_11F9_4022_84DE_4FA17FC3D3B2" name="receivedOrganizationInvitation" type="EAID_308123F2_0EF0_4cca_B5D2_ED4A358E022B">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000019__11F9_4022_84DE_4FA17FC3D3B2" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src018175_11F9_4022_84DE_4FA17FC3D3B2-_ownedComment.0" body="The OrganizationInvitations this Account has received." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000020__11F9_4022_84DE_4FA17FC3D3B2" value="*" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_428A1FCF_E91A_4f88_88B4_62C30EE69428">
           <memberEnd xmi:idref="EAID_dst8A1FCF_E91A_4f88_88B4_62C30EE69428" />
           <memberEnd xmi:idref="EAID_src8A1FCF_E91A_4f88_88B4_62C30EE69428" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src8A1FCF_E91A_4f88_88B4_62C30EE69428" association="EAID_428A1FCF_E91A_4f88_88B4_62C30EE69428" type="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01">
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src8A1FCF_E91A_4f88_88B4_62C30EE69428" association="EAID_428A1FCF_E91A_4f88_88B4_62C30EE69428" name="administeredOrganization" type="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000021__E91A_4f88_88B4_62C30EE69428" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src8A1FCF_E91A_4f88_88B4_62C30EE69428-_ownedComment.0" body="The Organizations this Account administers." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000022__E91A_4f88_88B4_62C30EE69428" value="*" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_542A162D_DE42_4b01_9B5F_17A7DA9D182F">
           <memberEnd xmi:idref="EAID_dst2A162D_DE42_4b01_9B5F_17A7DA9D182F" />
           <memberEnd xmi:idref="EAID_src2A162D_DE42_4b01_9B5F_17A7DA9D182F" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src2A162D_DE42_4b01_9B5F_17A7DA9D182F" association="EAID_542A162D_DE42_4b01_9B5F_17A7DA9D182F" name="ownedPackage" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src2A162D_DE42_4b01_9B5F_17A7DA9D182F" association="EAID_542A162D_DE42_4b01_9B5F_17A7DA9D182F" name="ownerOfPackage" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000023__DE42_4b01_9B5F_17A7DA9D182F" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src2A162D_DE42_4b01_9B5F_17A7DA9D182F-_ownedComment.0" body="The Packages for which this Account is one of the owners." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000024__DE42_4b01_9B5F_17A7DA9D182F" value="*" />
           </ownedEnd>
         </packagedElement>
@@ -182,14 +210,16 @@
           <memberEnd xmi:idref="EAID_src2E6A77_9CEE_4ef3_A3FE_ED24C609B3DA" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src2E6A77_9CEE_4ef3_A3FE_ED24C609B3DA" association="EAID_612E6A77_9CEE_4ef3_A3FE_ED24C609B3DA" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000025__9CEE_4ef3_A3FE_ED24C609B3DA" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src2E6A77_9CEE_4ef3_A3FE_ED24C609B3DA-_ownedComment.0" body="The Forge that contains the Account." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000026__9CEE_4ef3_A3FE_ED24C609B3DA" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_CF987416_2AAB_4120_9898_1EEA35FA0EF9">
           <memberEnd xmi:idref="EAID_dst987416_2AAB_4120_9898_1EEA35FA0EF9" />
           <memberEnd xmi:idref="EAID_src987416_2AAB_4120_9898_1EEA35FA0EF9" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src987416_2AAB_4120_9898_1EEA35FA0EF9" association="EAID_CF987416_2AAB_4120_9898_1EEA35FA0EF9" name="packageInvitation" type="EAID_78946262_88A9_441c_B65D_B0BD9BB8420A">
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src987416_2AAB_4120_9898_1EEA35FA0EF9" association="EAID_CF987416_2AAB_4120_9898_1EEA35FA0EF9" name="receivedPackageInvitation" type="EAID_78946262_88A9_441c_B65D_B0BD9BB8420A">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000027__2AAB_4120_9898_1EEA35FA0EF9" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src987416_2AAB_4120_9898_1EEA35FA0EF9-_ownedComment.0" body="The PackageInvitations this Account has received." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000028__2AAB_4120_9898_1EEA35FA0EF9" value="*" />
           </ownedEnd>
         </packagedElement>
@@ -197,7 +227,8 @@
           <memberEnd xmi:idref="EAID_dstA67767_8BA4_4ed8_A805_BFC11AB57F42" />
           <memberEnd xmi:idref="EAID_srcA67767_8BA4_4ed8_A805_BFC11AB57F42" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcA67767_8BA4_4ed8_A805_BFC11AB57F42" association="EAID_D0A67767_8BA4_4ed8_A805_BFC11AB57F42" name="forge" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000029__8BA4_4ed8_A805_BFC11AB57F42" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000029__8BA4_4ed8_A805_BFC11AB57F42" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcA67767_8BA4_4ed8_A805_BFC11AB57F42-_ownedComment.0" body="The Forge this Account administers." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000030__8BA4_4ed8_A805_BFC11AB57F42" value="1" />
           </ownedEnd>
         </packagedElement>
@@ -245,6 +276,7 @@
           <memberEnd xmi:idref="EAID_src2EF30B_33AF_40b7_ADBC_745E4144AF15" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src2EF30B_33AF_40b7_ADBC_745E4144AF15" association="EAID_0B2EF30B_33AF_40b7_ADBC_745E4144AF15" name="address" type="EAID_5E20ADE8_09B7_4fdd_993D_A80F2328C5AE">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000069__33AF_40b7_ADBC_745E4144AF15" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src2EF30B_33AF_40b7_ADBC_745E4144AF15-_ownedComment.0" body="The Addresses located in this Country." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000070__33AF_40b7_ADBC_745E4144AF15" value="*" />
           </ownedEnd>
         </packagedElement>
@@ -252,7 +284,8 @@
           <memberEnd xmi:idref="EAID_dst26755C_2E18_40f0_ABC3_15487E120A45" />
           <memberEnd xmi:idref="EAID_src26755C_2E18_40f0_ABC3_15487E120A45" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src26755C_2E18_40f0_ABC3_15487E120A45" association="EAID_1B26755C_2E18_40f0_ABC3_15487E120A45" name="primaryAddressOf" type="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000043__2E18_40f0_ABC3_15487E120A45" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000043__2E18_40f0_ABC3_15487E120A45" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src26755C_2E18_40f0_ABC3_15487E120A45-_ownedComment.0" body="The Scope for which this Address is the primary address; empty when it is not." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000044__2E18_40f0_ABC3_15487E120A45" value="1" />
           </ownedEnd>
         </packagedElement>
@@ -261,6 +294,7 @@
           <memberEnd xmi:idref="EAID_src71ABB8_0FA0_4c8c_BB03_2A1FCAD7F07E" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src71ABB8_0FA0_4c8c_BB03_2A1FCAD7F07E" association="EAID_E671ABB8_0FA0_4c8c_BB03_2A1FCAD7F07E" name="owner" type="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000045__0FA0_4c8c_BB03_2A1FCAD7F07E" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src71ABB8_0FA0_4c8c_BB03_2A1FCAD7F07E-_ownedComment.0" body="The Scope that owns the Address." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000046__0FA0_4c8c_BB03_2A1FCAD7F07E" value="1" />
           </ownedEnd>
         </packagedElement>
@@ -284,7 +318,7 @@
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000052_7B10_437a_8A7B_DDCD5F120E5F" value="1" />
           </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_011DC793_E760_475c_B930_D338B5356217" name="permissions">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_011DC793_E760_475c_B930_D338B5356217" name="permission">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000053_E760_475c_B930_D338B5356217" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_011DC793_E760_475c_B930_D338B5356217-_ownedComment.0" body="the set of permissions that define what can be done with the API key on behalf of the Account that owns the API key." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
@@ -312,19 +346,19 @@
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000062_D3E7_4105_B193_C558BF782058" value="1" />
           </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_A43279BE_D2FF_46df_886C_F3AA4A6DDAF5" name="Alpha3Code">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_A43279BE_D2FF_46df_886C_F3AA4A6DDAF5" name="alpha3Code">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000063_D2FF_46df_886C_F3AA4A6DDAF5" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_A43279BE_D2FF_46df_886C_F3AA4A6DDAF5-_ownedComment.0" body="The three-letter ISO 3166-1 alpha-3 code (e.g. &quot;USA&quot;, &quot;NLD&quot;). A less compact but sometimes more readable alternative to alpha2, used in contexts (like some ISO and shipping standards) that prefer it." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000064_D2FF_46df_886C_F3AA4A6DDAF5" value="1" />
           </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_1C566C14_B1D0_4046_A2B0_78434ACD1F62" name="Name">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_1C566C14_B1D0_4046_A2B0_78434ACD1F62" name="name">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000065_B1D0_4046_A2B0_78434ACD1F62" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_1C566C14_B1D0_4046_A2B0_78434ACD1F62-_ownedComment.0" body="The country's full official name (e.g. &quot;The Neterlands&quot;), used for display purposes." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000066_B1D0_4046_A2B0_78434ACD1F62" value="1" />
           </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_1F1F6D7B_7983_497f_A3EF_DC0B785AA91C" name="NumericCode">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_1F1F6D7B_7983_497f_A3EF_DC0B785AA91C" name="numericCode">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000067_7983_497f_A3EF_DC0B785AA91C" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_1F1F6D7B_7983_497f_A3EF_DC0B785AA91C-_ownedComment.0" body="The three-digit ISO 3166-1 numeric code (e.g. &quot;840&quot; for the United States), stored as a zero-padded string rather than an integer so leading zeros (like &quot;032&quot; for Argentina) aren't silently dropped. Useful for interoperating with older or numeric-only systems." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
@@ -355,6 +389,7 @@
           <memberEnd xmi:idref="EAID_src695154_E9D7_48d8_887D_FAFCDDA173E1" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src695154_E9D7_48d8_887D_FAFCDDA173E1" association="EAID_C8695154_E9D7_48d8_887D_FAFCDDA173E1" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000071__E9D7_48d8_887D_FAFCDDA173E1" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src695154_E9D7_48d8_887D_FAFCDDA173E1-_ownedComment.0" body="The Forge that contains the Country." />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000072__E9D7_48d8_887D_FAFCDDA173E1" value="1" />
           </ownedEnd>
         </packagedElement>
@@ -391,7 +426,7 @@
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstF15AA0_EBC4_4186_B88D_3B78570FFDFA-_ownedComment.0" body="The PackageTypes that are known to Forge" />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000084__EBC4_4186_B88D_3B78570FFDFA" value="*" />
           </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstBAC129_B9B2_4163_B8AC_4DB9B7430E0C" association="EAID_C0BAC129_B9B2_4163_B8AC_4DB9B7430E0C" name="curatedTags" type="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D">
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstBAC129_B9B2_4163_B8AC_4DB9B7430E0C" association="EAID_C0BAC129_B9B2_4163_B8AC_4DB9B7430E0C" name="curatedTag" type="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D">
             <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000085__B9B2_4163_B8AC_4DB9B7430E0C" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstBAC129_B9B2_4163_B8AC_4DB9B7430E0C-_ownedComment.0" body="The Tags that Forge administrators have selected as recommended labels. They are suggested to users when tagging a Package and highlighted in search facets. Each curated Tag is also one of the Tags contained by the Forge." />
             <subsettedProperty xmi:idref="EAID_dst13B896_A2F7_494b_8A14_ABD1D4CD5362" />
@@ -408,6 +443,21 @@
             <subsettedProperty xmi:idref="EAID_dst2E6A77_9CEE_4ef3_A3FE_ED24C609B3DA" />
             <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000090__8BA4_4ed8_A805_BFC11AB57F42" value="*" />
           </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_srcBA1632_7819_4311_A438_A1FC0480C43C" aggregation="composite" association="EAID_41BA1632_7819_4311_A438_A1FC0480C43C" name="qualityCheckType" type="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000091__7819_4311_A438_A1FC0480C43C" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcBA1632_7819_4311_A438_A1FC0480C43C-_ownedComment.0" body="The QualityCheckTypes that are known to Forge." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000092__7819_4311_A438_A1FC0480C43C" value="*" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_src7584E8_D3A0_44e0_915F_47B0CE7EFDAE" aggregation="composite" association="EAID_4F7584E8_D3A0_44e0_915F_47B0CE7EFDAE" name="qualityCheck" type="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000093__D3A0_44e0_915F_47B0CE7EFDAE" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src7584E8_D3A0_44e0_915F_47B0CE7EFDAE-_ownedComment.0" body="The QualityChecks that have been run, or are scheduled to run, in Forge." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000094__D3A0_44e0_915F_47B0CE7EFDAE" value="*" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_srcBAABA3_8033_4105_AEEC_0578D485E9E1" aggregation="composite" association="EAID_77BAABA3_8033_4105_AEEC_0578D485E9E1" name="license" type="EAID_2D1413C5_3DAF_401b_8394_B797588023F3">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000095__8033_4105_AEEC_0578D485E9E1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcBAABA3_8033_4105_AEEC_0578D485E9E1-_ownedComment.0" body="The collection of available licenses.&#xA;" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000096__8033_4105_AEEC_0578D485E9E1" value="*" />
+          </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_17429100_7982_41d3_AD5A_241745EAC4FE-_ownedComment.0" body="The single, system-wide root entity that all Organizations and Accounts belong to. It is the top of the containment hierarchy, representing the entire platform instance itself rather than any one tenant, group, or user within it. Exactly one Forge exists at any time; there is no valid state in which zero or multiple Forge instances exist simultaneously" />
           <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000000_7982_41d3_AD5A_241745EAC4FE" name="forgeSingleton">
             <constrainedElement xmi:idref="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" />
@@ -420,74 +470,109 @@
           <memberEnd xmi:idref="EAID_dst092B28_2C7D_440f_96DA_76C3459D0736" />
           <memberEnd xmi:idref="EAID_src092B28_2C7D_440f_96DA_76C3459D0736" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src092B28_2C7D_440f_96DA_76C3459D0736" association="EAID_02092B28_2C7D_440f_96DA_76C3459D0736" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000111__2C7D_440f_96DA_76C3459D0736" value="1" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000112__2C7D_440f_96DA_76C3459D0736" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000123__2C7D_440f_96DA_76C3459D0736" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src092B28_2C7D_440f_96DA_76C3459D0736-_ownedComment.0" body="The Forge that contains the Organization." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000124__2C7D_440f_96DA_76C3459D0736" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_2113B896_A2F7_494b_8A14_ABD1D4CD5362">
           <memberEnd xmi:idref="EAID_dst13B896_A2F7_494b_8A14_ABD1D4CD5362" />
           <memberEnd xmi:idref="EAID_src13B896_A2F7_494b_8A14_ABD1D4CD5362" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src13B896_A2F7_494b_8A14_ABD1D4CD5362" association="EAID_2113B896_A2F7_494b_8A14_ABD1D4CD5362" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000223__A2F7_494b_8A14_ABD1D4CD5362" value="1" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000224__A2F7_494b_8A14_ABD1D4CD5362" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000259__A2F7_494b_8A14_ABD1D4CD5362" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src13B896_A2F7_494b_8A14_ABD1D4CD5362-_ownedComment.0" body="The Forge that contains the Tag." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000260__A2F7_494b_8A14_ABD1D4CD5362" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_8410489B_3E2E_4795_AA63_0F70D1AB3F3A">
           <memberEnd xmi:idref="EAID_dst10489B_3E2E_4795_AA63_0F70D1AB3F3A" />
           <memberEnd xmi:idref="EAID_src10489B_3E2E_4795_AA63_0F70D1AB3F3A" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src10489B_3E2E_4795_AA63_0F70D1AB3F3A" association="EAID_8410489B_3E2E_4795_AA63_0F70D1AB3F3A" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000197__3E2E_4795_AA63_0F70D1AB3F3A" value="1" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000198__3E2E_4795_AA63_0F70D1AB3F3A" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000217__3E2E_4795_AA63_0F70D1AB3F3A" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src10489B_3E2E_4795_AA63_0F70D1AB3F3A-_ownedComment.0" body="The Forge that contains the ProfileType." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000218__3E2E_4795_AA63_0F70D1AB3F3A" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_8FF15AA0_EBC4_4186_B88D_3B78570FFDFA">
           <memberEnd xmi:idref="EAID_dstF15AA0_EBC4_4186_B88D_3B78570FFDFA" />
           <memberEnd xmi:idref="EAID_srcF15AA0_EBC4_4186_B88D_3B78570FFDFA" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcF15AA0_EBC4_4186_B88D_3B78570FFDFA" association="EAID_8FF15AA0_EBC4_4186_B88D_3B78570FFDFA" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000163__EBC4_4186_B88D_3B78570FFDFA" value="1" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000164__EBC4_4186_B88D_3B78570FFDFA" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000177__EBC4_4186_B88D_3B78570FFDFA" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcF15AA0_EBC4_4186_B88D_3B78570FFDFA-_ownedComment.0" body="The Forge that contains the PackageType." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000178__EBC4_4186_B88D_3B78570FFDFA" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_C0BAC129_B9B2_4163_B8AC_4DB9B7430E0C">
           <memberEnd xmi:idref="EAID_dstBAC129_B9B2_4163_B8AC_4DB9B7430E0C" />
           <memberEnd xmi:idref="EAID_srcBAC129_B9B2_4163_B8AC_4DB9B7430E0C" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcBAC129_B9B2_4163_B8AC_4DB9B7430E0C" association="EAID_C0BAC129_B9B2_4163_B8AC_4DB9B7430E0C" name="forge" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcBAC129_B9B2_4163_B8AC_4DB9B7430E0C" association="EAID_C0BAC129_B9B2_4163_B8AC_4DB9B7430E0C" name="forge" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000263__B9B2_4163_B8AC_4DB9B7430E0C" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcBAC129_B9B2_4163_B8AC_4DB9B7430E0C-_ownedComment.0" body="The Forge whose administrators curated this Tag; empty when the Tag is not curated." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000264__B9B2_4163_B8AC_4DB9B7430E0C" value="1" />
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_41BA1632_7819_4311_A438_A1FC0480C43C">
+          <memberEnd xmi:idref="EAID_dstBA1632_7819_4311_A438_A1FC0480C43C" />
+          <memberEnd xmi:idref="EAID_srcBA1632_7819_4311_A438_A1FC0480C43C" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dstBA1632_7819_4311_A438_A1FC0480C43C" association="EAID_41BA1632_7819_4311_A438_A1FC0480C43C" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000233__7819_4311_A438_A1FC0480C43C" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstBA1632_7819_4311_A438_A1FC0480C43C-_ownedComment.0" body="The Forge that contains the QualityCheckType." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000234__7819_4311_A438_A1FC0480C43C" value="1" />
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_4F7584E8_D3A0_44e0_915F_47B0CE7EFDAE">
+          <memberEnd xmi:idref="EAID_dst7584E8_D3A0_44e0_915F_47B0CE7EFDAE" />
+          <memberEnd xmi:idref="EAID_src7584E8_D3A0_44e0_915F_47B0CE7EFDAE" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dst7584E8_D3A0_44e0_915F_47B0CE7EFDAE" association="EAID_4F7584E8_D3A0_44e0_915F_47B0CE7EFDAE" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000227__D3A0_44e0_915F_47B0CE7EFDAE" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst7584E8_D3A0_44e0_915F_47B0CE7EFDAE-_ownedComment.0" body="The Forge that contains the QualityCheck." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000228__D3A0_44e0_915F_47B0CE7EFDAE" value="1" />
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_77BAABA3_8033_4105_AEEC_0578D485E9E1">
+          <memberEnd xmi:idref="EAID_dstBAABA3_8033_4105_AEEC_0578D485E9E1" />
+          <memberEnd xmi:idref="EAID_srcBAABA3_8033_4105_AEEC_0578D485E9E1" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_dstBAABA3_8033_4105_AEEC_0578D485E9E1" association="EAID_77BAABA3_8033_4105_AEEC_0578D485E9E1" name="owner" type="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000107__8033_4105_AEEC_0578D485E9E1" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstBAABA3_8033_4105_AEEC_0578D485E9E1-_ownedComment.0" body="The Forge owner" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000108__8033_4105_AEEC_0578D485E9E1" value="1" />
+          </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_95D42105_4640_4742_8548_6498D87AB908" isAbstract="true" name="Invitation">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_14448AC4_C8A8_4fb4_B845_3C9AA5F0FCE7" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_E3F82141_2DBE_4300_B7D9_A82A0816AFB2" name="experiesAt">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000091_2DBE_4300_B7D9_A82A0816AFB2" value="1" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_E3F82141_2DBE_4300_B7D9_A82A0816AFB2" name="expiresAt">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000097_2DBE_4300_B7D9_A82A0816AFB2" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_E3F82141_2DBE_4300_B7D9_A82A0816AFB2-_ownedComment.0" body="The DateTime at which the Invitation expires.&#xA;" />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_5A174943_DF4B_4223_AB56_590429667355" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000092_2DBE_4300_B7D9_A82A0816AFB2" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000098_2DBE_4300_B7D9_A82A0816AFB2" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_E6B5A8E1_3061_45bd_B6AB_E6F39B0FDE9F" isDerived="true" name="isExpired">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000093_3061_45bd_B6AB_E6F39B0FDE9F" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000099_3061_45bd_B6AB_E6F39B0FDE9F" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_E6B5A8E1_3061_45bd_B6AB_E6F39B0FDE9F-_ownedComment.0" body="A derived Boolean indicating whether an Invitation is past its usable window; true when the current moment is later than expiresAt. Not a stored state; it's computed on demand from expiresAt alone, so it's always accurate and never needs to be actively updated or swept by a background process as time passes." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000094_3061_45bd_B6AB_E6F39B0FDE9F" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000100_3061_45bd_B6AB_E6F39B0FDE9F" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_1F5D5916_4806_4a92_A0C3_95CBD1DA1595" name="status" type="EAID_3D7293DB_D995_47d2_8BBE_EB69E1A981B0">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000095_4806_4a92_A0C3_95CBD1DA1595" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000101_4806_4a92_A0C3_95CBD1DA1595" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_1F5D5916_4806_4a92_A0C3_95CBD1DA1595-_ownedComment.0" body="The current state of an Invitation in its lifecycle, typed as InvitationStatusKind. Governs whether the invitation can still be acted on (accepted, declined) or has already been resolved or expired" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000096_4806_4a92_A0C3_95CBD1DA1595" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000102_4806_4a92_A0C3_95CBD1DA1595" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_95D42105_4640_4742_8548_6498D87AB908-_ownedComment.0" body="Abstract super class from which all kinds of Invitations derive." />
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_2D1413C5_3DAF_401b_8394_B797588023F3" name="License">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_438A9EA3_7B6A_4cbf_A99B_0101653FF18E" general="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_465BBFC5_5A86_4982_8B5D_446465C2EE7D" name="licenseText">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000097_5A86_4982_8B5D_446465C2EE7D" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000103_5A86_4982_8B5D_446465C2EE7D" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_465BBFC5_5A86_4982_8B5D_446465C2EE7D-_ownedComment.0" body="The full text of the license that users see and agree to when they consume a PackageVersion distributed under it." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000098_5A86_4982_8B5D_446465C2EE7D" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000104_5A86_4982_8B5D_446465C2EE7D" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_940064A6_2555_463b_A120_1FB1EADE4D55" name="spdxIdentifier">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000099_2555_463b_A120_1FB1EADE4D55" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000105_2555_463b_A120_1FB1EADE4D55" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_940064A6_2555_463b_A120_1FB1EADE4D55-_ownedComment.0" body="The SPDX short-form license identifier (e.g. &quot;MIT&quot;, &quot;Apache-2.0&quot;) from the SPDX License List. It is unique within the Forge's set of Licenses." />
             <redefinedProperty xmi:idref="EAID_89C8F800_EE59_4169_853B_B38E6B1857AC" />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000100_2555_463b_A120_1FB1EADE4D55" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000106_2555_463b_A120_1FB1EADE4D55" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_2D1413C5_3DAF_401b_8394_B797588023F3-_ownedComment.0" body="A software license from the closed set of licenses supported by the Forge, under which PackageVersions are distributed. Users select from this set and cannot add to it." />
           <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000000_3DAF_401b_8394_B797588023F3" name="uniqueSpdxIdentifier">
@@ -500,21 +585,31 @@
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_289A3C0C_3C75_42af_B423_BB1C28CD8A1F">
           <memberEnd xmi:idref="EAID_dst9A3C0C_3C75_42af_B423_BB1C28CD8A1F" />
           <memberEnd xmi:idref="EAID_src9A3C0C_3C75_42af_B423_BB1C28CD8A1F" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src9A3C0C_3C75_42af_B423_BB1C28CD8A1F" association="EAID_289A3C0C_3C75_42af_B423_BB1C28CD8A1F" name="versions" type="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src9A3C0C_3C75_42af_B423_BB1C28CD8A1F" association="EAID_289A3C0C_3C75_42af_B423_BB1C28CD8A1F" name="version" type="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000109__3C75_42af_B423_BB1C28CD8A1F" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src9A3C0C_3C75_42af_B423_BB1C28CD8A1F-_ownedComment.0" body="The PackageVersions distributed under this License." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000110__3C75_42af_B423_BB1C28CD8A1F" value="*" />
+          </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" isAbstract="true" name="Namespace">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_32E4DAB9_30D9_4978_9DFF_5B8A6ACE75D9" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_E52E30BE_A97B_4636_A10A_C60330F0F81F" isDerived="true" name="fullName">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000111_A97B_4636_A10A_C60330F0F81F" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_E52E30BE_A97B_4636_A10A_C60330F0F81F-_ownedComment.0" body="The computed full name of the current Namespace." />
+            <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000112_A97B_4636_A10A_C60330F0F81F" value="1" />
+          </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_4F9CE1B0_75B2_4f0f_96BE_251F42265A8D" name="name">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000101_75B2_4f0f_96BE_251F42265A8D" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000113_75B2_4f0f_96BE_251F42265A8D" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_4F9CE1B0_75B2_4f0f_96BE_251F42265A8D-_ownedComment.0" body="A human readable character string in English by which a Namespace instance can be referred to.&#xA;&#xA;e.g. an Organization's full legal or display name, an Account's chosen display name, a Package's full name, or the Forge's own instance name. Mandatory, and globally unique across every Namespace subtype." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000102_75B2_4f0f_96BE_251F42265A8D" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000114_75B2_4f0f_96BE_251F42265A8D" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_89C8F800_EE59_4169_853B_B38E6B1857AC" name="shortName">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000103_EE59_4169_853B_B38E6B1857AC" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000115_EE59_4169_853B_B38E6B1857AC" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_89C8F800_EE59_4169_853B_B38E6B1857AC-_ownedComment.0" body="A compact, typically lowercase, URL- and path-safe identifier for a Namespace instance. Used wherever the full name would be too long or contain characters unsuitable for URLs, CLI commands, or package references (e.g. spaces, punctuation). Mandatory, and globally unique across every Namespace subtype, independently of name's uniqueness. Functions as the practical &quot;handle&quot; or &quot;slug&quot; used in addresses, links, and package coordinates, while name remains the display-facing label" />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000104_EE59_4169_853B_B38E6B1857AC" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000116_EE59_4169_853B_B38E6B1857AC" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058-_ownedComment.0" body="The root abstraction for anything in the system that must be uniquely addressable by name. It defines two properties, name and shortName. both mandatory and globally unique across every instance of every subtype, with no exceptions: an Organization, an Account, a Package, and the Forge singleton itself all draw from the same shared namespace of names, so none of them can ever collide with each other regardless of type" />
           <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000000_3D5E_4b05_B9B1_BBC23C3CB058" name="shortnameRegex">
@@ -538,22 +633,22 @@
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01" name="Organization">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_BD3D3E81_58CF_4945_92B1_26E28483B634" general="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29" />
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_E5B41B55_58F3_4126_95AF_CE345EBA0D36" name="LogoBlobReference">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000105_58F3_4126_95AF_CE345EBA0D36" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_E5B41B55_58F3_4126_95AF_CE345EBA0D36" name="logoBlobReference">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000117_58F3_4126_95AF_CE345EBA0D36" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_E5B41B55_58F3_4126_95AF_CE345EBA0D36-_ownedComment.0" body="An optional reference to the binary image data for an Organization's profile picture, a pointer to where the actual image bytes live in external blob storage&#xA;" />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000106_58F3_4126_95AF_CE345EBA0D36" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000118_58F3_4126_95AF_CE345EBA0D36" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstB7D7E0_93F9_4e97_A343_767C3B6CBC21" association="EAID_39B7D7E0_93F9_4e97_A343_767C3B6CBC21" name="member" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000107__93F9_4e97_A343_767C3B6CBC21" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000119__93F9_4e97_A343_767C3B6CBC21" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstB7D7E0_93F9_4e97_A343_767C3B6CBC21-_ownedComment.0" body="The accounts that are members of the Organization" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000108__93F9_4e97_A343_767C3B6CBC21" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000120__93F9_4e97_A343_767C3B6CBC21" value="*" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst8A1FCF_E91A_4f88_88B4_62C30EE69428" association="EAID_428A1FCF_E91A_4f88_88B4_62C30EE69428" name="administrator" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000109__E91A_4f88_88B4_62C30EE69428" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000121__E91A_4f88_88B4_62C30EE69428" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst8A1FCF_E91A_4f88_88B4_62C30EE69428-_ownedComment.0" body="The accounts that are members of the Organization and that are Organization Administrator" />
             <subsettedProperty xmi:idref="EAID_dstB7D7E0_93F9_4e97_A343_767C3B6CBC21" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000110__E91A_4f88_88B4_62C30EE69428" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000122__E91A_4f88_88B4_62C30EE69428" value="*" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01-_ownedComment.0" body="Represents a group or entity that Accounts can belong to; ie a company, team, or similar collective. An organization must have at least one member that is its administrator" />
           <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000000_FFCB_4383_B10D_2D967C351E01" name="administratorPartOfMember">
@@ -572,99 +667,99 @@
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_EAE456B8_2290_4455_80B4_5191AC199252">
           <memberEnd xmi:idref="EAID_dstE456B8_2290_4455_80B4_5191AC199252" />
           <memberEnd xmi:idref="EAID_srcE456B8_2290_4455_80B4_5191AC199252" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcE456B8_2290_4455_80B4_5191AC199252" association="EAID_EAE456B8_2290_4455_80B4_5191AC199252" name="invitation" type="EAID_308123F2_0EF0_4cca_B5D2_ED4A358E022B">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000113__2290_4455_80B4_5191AC199252" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000114__2290_4455_80B4_5191AC199252" value="*" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcE456B8_2290_4455_80B4_5191AC199252" association="EAID_EAE456B8_2290_4455_80B4_5191AC199252" name="organizationInvitation" type="EAID_308123F2_0EF0_4cca_B5D2_ED4A358E022B">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000125__2290_4455_80B4_5191AC199252" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcE456B8_2290_4455_80B4_5191AC199252-_ownedComment.0" body="The OrganizationInvitations issued for this Organization." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000126__2290_4455_80B4_5191AC199252" value="*" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_308123F2_0EF0_4cca_B5D2_ED4A358E022B" name="OrganizationInvitation">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_9C2A9E95_58DF_4cb4_B8DC_246FCA954B73" general="EAID_95D42105_4640_4742_8548_6498D87AB908" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_42118148_45A2_4468_9905_CC3DD5C65A6D" name="organizationInvitationKind" type="EAID_0FA0C42D_0F0D_4371_8A5E_468BD9DEA910">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000115_45A2_4468_9905_CC3DD5C65A6D" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000127_45A2_4468_9905_CC3DD5C65A6D" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_42118148_45A2_4468_9905_CC3DD5C65A6D-_ownedComment.0" body="Denotes which role the invited Account will receive if they accept." />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000116_45A2_4468_9905_CC3DD5C65A6D" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000128_45A2_4468_9905_CC3DD5C65A6D" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst018175_11F9_4022_84DE_4FA17FC3D3B2" association="EAID_42018175_11F9_4022_84DE_4FA17FC3D3B2" name="target" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000117__11F9_4022_84DE_4FA17FC3D3B2" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000129__11F9_4022_84DE_4FA17FC3D3B2" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst018175_11F9_4022_84DE_4FA17FC3D3B2-_ownedComment.0" body="The Account that is being invitited to become a member of the Organization" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000118__11F9_4022_84DE_4FA17FC3D3B2" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000130__11F9_4022_84DE_4FA17FC3D3B2" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstE456B8_2290_4455_80B4_5191AC199252" association="EAID_EAE456B8_2290_4455_80B4_5191AC199252" name="organization" type="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000119__2290_4455_80B4_5191AC199252" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000131__2290_4455_80B4_5191AC199252" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstE456B8_2290_4455_80B4_5191AC199252-_ownedComment.0" body="The organization this is an invitation for" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000120__2290_4455_80B4_5191AC199252" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000132__2290_4455_80B4_5191AC199252" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_308123F2_0EF0_4cca_B5D2_ED4A358E022B-_ownedComment.0" body="An invitation owned by an Account sent to another account to request that target account to become a member of the Organization as either a member or an administrator.&#xA;&#xA;Only an administrator can create invitations." />
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_65683CA4_032F_457d_B996_A3893C4293CA" name="Package">
-          <generalization xmi:type="uml:Generalization" xmi:id="EAID_74B98476_921E_492f_9E67_BAE9745882B7" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_C33B88E5_0A4D_4362_B8D9_59494CD4871B" general="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_03CDEFB7_67B8_4310_A5D7_E3FA99CBDD57" name="description">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000123_67B8_4310_A5D7_E3FA99CBDD57" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000135_67B8_4310_A5D7_E3FA99CBDD57" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_03CDEFB7_67B8_4310_A5D7_E3FA99CBDD57-_ownedComment.0" body="A human readable description for the Package." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000124_67B8_4310_A5D7_E3FA99CBDD57" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000136_67B8_4310_A5D7_E3FA99CBDD57" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_0A37F903_2AB9_4ac1_AF03_87CE576A03D1" name="documentationUrl">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000125_2AB9_4ac1_AF03_87CE576A03D1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000137_2AB9_4ac1_AF03_87CE576A03D1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_0A37F903_2AB9_4ac1_AF03_87CE576A03D1-_ownedComment.0" body="An optional URI of the Package's user or API documentation." />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_22870794_6112_48be_B11D_0E5641FDBFF9" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000126_2AB9_4ac1_AF03_87CE576A03D1" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000138_2AB9_4ac1_AF03_87CE576A03D1" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_92CAFF82_73D8_4c5d_86A2_5768EDE59367" isDerived="true" name="downloadCount">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000127_73D8_4c5d_86A2_5768EDE59367" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000139_73D8_4c5d_86A2_5768EDE59367" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_92CAFF82_73D8_4c5d_86A2_5768EDE59367-_ownedComment.0" body="Total downloads across the Package, computed as the sum of downloadCount over all its PackageVersions. Never set directly; always reflects the current totals of its versions." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000128_73D8_4c5d_86A2_5768EDE59367" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000140_73D8_4c5d_86A2_5768EDE59367" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_CEF20E41_31A6_494d_91FC_93C7B189A0A2" name="homepageUrl">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000129_31A6_494d_91FC_93C7B189A0A2" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000141_31A6_494d_91FC_93C7B189A0A2" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_CEF20E41_31A6_494d_91FC_93C7B189A0A2-_ownedComment.0" body="An optional URI of the Package's project home page, where general information about the Package can be found." />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_22870794_6112_48be_B11D_0E5641FDBFF9" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000130_31A6_494d_91FC_93C7B189A0A2" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000142_31A6_494d_91FC_93C7B189A0A2" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_4F8A692D_12D7_4a0e_BF07_B7BD116E7E01" name="listed">
-            <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="EAID_LI000133_12D7_4a0e_BF07_B7BD116E7E01" value="true" />
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000131_12D7_4a0e_BF07_B7BD116E7E01" value="1" />
+            <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="EAID_LI000145_12D7_4a0e_BF07_B7BD116E7E01" value="true" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000143_12D7_4a0e_BF07_B7BD116E7E01" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_4F8A692D_12D7_4a0e_BF07_B7BD116E7E01-_ownedComment.0" body="Whether the Package appears in search results and browsable listings. When false, it's still reachable directly (e.g. by exact name or link) but hidden from discovery." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000132_12D7_4a0e_BF07_B7BD116E7E01" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000144_12D7_4a0e_BF07_B7BD116E7E01" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_FB450279_922A_415e_B7BE_665F3D70C9E1" name="repositoryUrl">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000133_922A_415e_B7BE_665F3D70C9E1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000145_922A_415e_B7BE_665F3D70C9E1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_FB450279_922A_415e_B7BE_665F3D70C9E1-_ownedComment.0" body="An optional URI of the source code repository the Package is developed in, e.g. a Git repository on a code-hosting platform." />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_22870794_6112_48be_B11D_0E5641FDBFF9" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000134_922A_415e_B7BE_665F3D70C9E1" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000146_922A_415e_B7BE_665F3D70C9E1" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_84CB2554_8FEB_49ee_ADC4_8AEAECB7D2D1" name="visibility" type="EAID_09D68D98_A5CD_401f_A176_FCBDA91A47F2">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000135_8FEB_49ee_ADC4_8AEAECB7D2D1" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000147_8FEB_49ee_ADC4_8AEAECB7D2D1" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_84CB2554_8FEB_49ee_ADC4_8AEAECB7D2D1-_ownedComment.0" body="Controls who can see and access the Package. INTERNAL is invalid when the owning Scope is an Account, per the earlier invariant, since &quot;internal&quot; only makes sense within an organizational boundary" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000136_8FEB_49ee_ADC4_8AEAECB7D2D1" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000148_8FEB_49ee_ADC4_8AEAECB7D2D1" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst22907F_7B04_491a_9894_18D7F240B0C8" association="EAID_1122907F_7B04_491a_9894_18D7F240B0C8" name="packageType" type="EAID_367F204E_758E_41a5_892F_22A589405944">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000137__7B04_491a_9894_18D7F240B0C8" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000149__7B04_491a_9894_18D7F240B0C8" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst22907F_7B04_491a_9894_18D7F240B0C8-_ownedComment.0" body="The referenced PackageType that denotes what kind of Package this is." />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000138__7B04_491a_9894_18D7F240B0C8" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000150__7B04_491a_9894_18D7F240B0C8" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst10BE38_3F02_4f31_AB54_D3C754FAC7FE" association="EAID_4010BE38_3F02_4f31_AB54_D3C754FAC7FE" name="packageMaintainer" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000139__3F02_4f31_AB54_D3C754FAC7FE" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000151__3F02_4f31_AB54_D3C754FAC7FE" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst10BE38_3F02_4f31_AB54_D3C754FAC7FE-_ownedComment.0" body="The accounts that represent the Package maintainers" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000140__3F02_4f31_AB54_D3C754FAC7FE" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000152__3F02_4f31_AB54_D3C754FAC7FE" value="*" />
           </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstD430BA_78D2_40fb_BDA1_CA46BFB7B95E" association="EAID_42D430BA_78D2_40fb_BDA1_CA46BFB7B95E" name="appliedTags" type="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000141__78D2_40fb_BDA1_CA46BFB7B95E" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstD430BA_78D2_40fb_BDA1_CA46BFB7B95E" association="EAID_42D430BA_78D2_40fb_BDA1_CA46BFB7B95E" name="appliedTag" type="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000153__78D2_40fb_BDA1_CA46BFB7B95E" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstD430BA_78D2_40fb_BDA1_CA46BFB7B95E-_ownedComment.0" body="The Tags attached to the Package to describe what it relates to, used for search, filtering and facet counts." />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000142__78D2_40fb_BDA1_CA46BFB7B95E" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000154__78D2_40fb_BDA1_CA46BFB7B95E" value="*" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst2A162D_DE42_4b01_9B5F_17A7DA9D182F" association="EAID_542A162D_DE42_4b01_9B5F_17A7DA9D182F" name="packageOwner" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000143__DE42_4b01_9B5F_17A7DA9D182F" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000155__DE42_4b01_9B5F_17A7DA9D182F" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst2A162D_DE42_4b01_9B5F_17A7DA9D182F-_ownedComment.0" body="The accounts that represent the Package owners" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000144__DE42_4b01_9B5F_17A7DA9D182F" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000156__DE42_4b01_9B5F_17A7DA9D182F" value="*" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstEAA194_978B_4aa5_BEBC_DC3C38829711" aggregation="composite" association="EAID_7BEAA194_978B_4aa5_BEBC_DC3C38829711" name="version" type="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000145__978B_4aa5_BEBC_DC3C38829711" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000157__978B_4aa5_BEBC_DC3C38829711" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstEAA194_978B_4aa5_BEBC_DC3C38829711-_ownedComment.0" body="The PackageVersions that are owned by the Package" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000146__978B_4aa5_BEBC_DC3C38829711" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000158__978B_4aa5_BEBC_DC3C38829711" value="*" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_65683CA4_032F_457d_B996_A3893C4293CA-_ownedComment.0" body="A named, versioned unit of software published to the Forge, owned by exactly one Scope (an Organization or an Account) and containing one or more PackageVersions" />
           <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000000_032F_457d_B996_A3893C4293CA" name="ownedPackagesCannotBeInternal">
@@ -684,71 +779,79 @@
           <memberEnd xmi:idref="EAID_dst22907F_7B04_491a_9894_18D7F240B0C8" />
           <memberEnd xmi:idref="EAID_src22907F_7B04_491a_9894_18D7F240B0C8" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src22907F_7B04_491a_9894_18D7F240B0C8" association="EAID_1122907F_7B04_491a_9894_18D7F240B0C8" name="package" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000161__7B04_491a_9894_18D7F240B0C8" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000162__7B04_491a_9894_18D7F240B0C8" value="*" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000175__7B04_491a_9894_18D7F240B0C8" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src22907F_7B04_491a_9894_18D7F240B0C8-_ownedComment.0" body="The Packages of this PackageType." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000176__7B04_491a_9894_18D7F240B0C8" value="*" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_42D430BA_78D2_40fb_BDA1_CA46BFB7B95E">
           <memberEnd xmi:idref="EAID_dstD430BA_78D2_40fb_BDA1_CA46BFB7B95E" />
           <memberEnd xmi:idref="EAID_srcD430BA_78D2_40fb_BDA1_CA46BFB7B95E" />
-          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcD430BA_78D2_40fb_BDA1_CA46BFB7B95E" association="EAID_42D430BA_78D2_40fb_BDA1_CA46BFB7B95E" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcD430BA_78D2_40fb_BDA1_CA46BFB7B95E" association="EAID_42D430BA_78D2_40fb_BDA1_CA46BFB7B95E" name="taggedPackage" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000261__78D2_40fb_BDA1_CA46BFB7B95E" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcD430BA_78D2_40fb_BDA1_CA46BFB7B95E-_ownedComment.0" body="The Packages this Tag has been applied to." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000262__78D2_40fb_BDA1_CA46BFB7B95E" value="*" />
+          </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_7BEAA194_978B_4aa5_BEBC_DC3C38829711">
           <memberEnd xmi:idref="EAID_dstEAA194_978B_4aa5_BEBC_DC3C38829711" />
           <memberEnd xmi:idref="EAID_srcEAA194_978B_4aa5_BEBC_DC3C38829711" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcEAA194_978B_4aa5_BEBC_DC3C38829711" association="EAID_7BEAA194_978B_4aa5_BEBC_DC3C38829711" name="owner" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000185__978B_4aa5_BEBC_DC3C38829711" value="1" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000186__978B_4aa5_BEBC_DC3C38829711" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000203__978B_4aa5_BEBC_DC3C38829711" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcEAA194_978B_4aa5_BEBC_DC3C38829711-_ownedComment.0" body="The Package that contains this PackageVersion." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000204__978B_4aa5_BEBC_DC3C38829711" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_51AF0422_E33E_4c34_AA14_D530733FFD0B">
           <memberEnd xmi:idref="EAID_dstAF0422_E33E_4c34_AA14_D530733FFD0B" />
           <memberEnd xmi:idref="EAID_srcAF0422_E33E_4c34_AA14_D530733FFD0B" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcAF0422_E33E_4c34_AA14_D530733FFD0B" association="EAID_51AF0422_E33E_4c34_AA14_D530733FFD0B" name="owner" type="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000147__E33E_4c34_AA14_D530733FFD0B" value="1" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000148__E33E_4c34_AA14_D530733FFD0B" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000159__E33E_4c34_AA14_D530733FFD0B" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcAF0422_E33E_4c34_AA14_D530733FFD0B-_ownedComment.0" body="The Scope (Account or Organization) that owns the Package and under whose namespace it is published." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000160__E33E_4c34_AA14_D530733FFD0B" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_FBDCE16A_F7BE_4be8_85B0_765D2E6348AF">
           <memberEnd xmi:idref="EAID_dstDCE16A_F7BE_4be8_85B0_765D2E6348AF" />
           <memberEnd xmi:idref="EAID_srcDCE16A_F7BE_4be8_85B0_765D2E6348AF" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcDCE16A_F7BE_4be8_85B0_765D2E6348AF" association="EAID_FBDCE16A_F7BE_4be8_85B0_765D2E6348AF" name="packageInvitation" type="EAID_78946262_88A9_441c_B65D_B0BD9BB8420A">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000149__F7BE_4be8_85B0_765D2E6348AF" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000150__F7BE_4be8_85B0_765D2E6348AF" value="*" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000161__F7BE_4be8_85B0_765D2E6348AF" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcDCE16A_F7BE_4be8_85B0_765D2E6348AF-_ownedComment.0" body="The PackageInvitations issued for this Package." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000162__F7BE_4be8_85B0_765D2E6348AF" value="*" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_78946262_88A9_441c_B65D_B0BD9BB8420A" name="PackageInvitation">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_77A619C7_44A6_4679_8D75_9CEE261F29CE" general="EAID_95D42105_4640_4742_8548_6498D87AB908" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_800C2AA2_A2C7_46fd_A407_BF2690393F4F" name="packageInvitationKind" type="EAID_99E6DF6B_5970_44c4_A0E8_60E5955EC10B">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000151_A2C7_46fd_A407_BF2690393F4F" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000163_A2C7_46fd_A407_BF2690393F4F" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_800C2AA2_A2C7_46fd_A407_BF2690393F4F-_ownedComment.0" body="Denotes which role the invited Account will receive if they accept." />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000152_A2C7_46fd_A407_BF2690393F4F" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000164_A2C7_46fd_A407_BF2690393F4F" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst987416_2AAB_4120_9898_1EEA35FA0EF9" association="EAID_CF987416_2AAB_4120_9898_1EEA35FA0EF9" name="target" type="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000153__2AAB_4120_9898_1EEA35FA0EF9" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000165__2AAB_4120_9898_1EEA35FA0EF9" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst987416_2AAB_4120_9898_1EEA35FA0EF9-_ownedComment.0" body="The Account that is being invitited to become an owner or maintainer of the Package" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000154__2AAB_4120_9898_1EEA35FA0EF9" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000166__2AAB_4120_9898_1EEA35FA0EF9" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstDCE16A_F7BE_4be8_85B0_765D2E6348AF" association="EAID_FBDCE16A_F7BE_4be8_85B0_765D2E6348AF" name="package" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000155__F7BE_4be8_85B0_765D2E6348AF" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000167__F7BE_4be8_85B0_765D2E6348AF" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstDCE16A_F7BE_4be8_85B0_765D2E6348AF-_ownedComment.0" body="The Package this is an invitation for" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000156__F7BE_4be8_85B0_765D2E6348AF" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000168__F7BE_4be8_85B0_765D2E6348AF" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_78946262_88A9_441c_B65D_B0BD9BB8420A-_ownedComment.0" body="An invitation owned by an Account sent to another account to request that target account to become a member of the Organization as either maintainer or owner.&#xA;&#xA;Only a package owner can create invitations." />
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_367F204E_758E_41a5_892F_22A589405944" name="PackageType">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_224B05DA_CBCD_49d6_9208_F023F49AED5E" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_DB2CC1A3_0314_471e_BE53_04A8E620A06D" name="description">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000157_0314_471e_BE53_04A8E620A06D" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000171_0314_471e_BE53_04A8E620A06D" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_DB2CC1A3_0314_471e_BE53_04A8E620A06D-_ownedComment.0" body="A humand readable description of this PackageType&#xA;" />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000158_0314_471e_BE53_04A8E620A06D" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000172_0314_471e_BE53_04A8E620A06D" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_932920D8_9B6C_4e9e_B832_DEB63E72B9E6" name="name">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000159_9B6C_4e9e_B832_DEB63E72B9E6" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000173_9B6C_4e9e_B832_DEB63E72B9E6" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_932920D8_9B6C_4e9e_B832_DEB63E72B9E6-_ownedComment.0" body="Human readable character string in English by which something can be referred to." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000160_9B6C_4e9e_B832_DEB63E72B9E6" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000174_9B6C_4e9e_B832_DEB63E72B9E6" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_367F204E_758E_41a5_892F_22A589405944-_ownedComment.0" body="Identifies which packaging ecosystem a given Package (and its PackageVersions) belongs to; i.e., which language or platform's native package format, manifest structure, and versioning convention Forge should apply when storing, indexing, and serving that package. Because different ecosystems use incompatible manifest schemas, dependency-resolution rules, and file layouts, PackageType is effectively a discriminator: it determines which parsing logic, validation rules, and protocol-specific API endpoint the Forge routes a given Package through." />
           <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000000_758E_41a5_892F_22A589405944" name="uniqueName">
@@ -761,79 +864,107 @@
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" name="PackageVersion">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_211AAB8E_013F_4812_8612_AC546F13C330" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_4F19C56F_8722_4544_9FE0_FE3BF3F362AD" name="checkSum">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000165_8722_4544_9FE0_FE3BF3F362AD" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000179_8722_4544_9FE0_FE3BF3F362AD" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_4F19C56F_8722_4544_9FE0_FE3BF3F362AD-_ownedComment.0" body="The SHA-256 hash of the published package file, encoded as a 64-character lowercase hexadecimal string. Clients use it to check that a downloaded file is intact and unaltered." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000166_8722_4544_9FE0_FE3BF3F362AD" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000180_8722_4544_9FE0_FE3BF3F362AD" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_133F00F0_42F5_4d22_AAF4_0BC7A44A6C0F" name="downloadCount">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000167_42F5_4d22_AAF4_0BC7A44A6C0F" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000181_42F5_4d22_AAF4_0BC7A44A6C0F" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_133F00F0_42F5_4d22_AAF4_0BC7A44A6C0F-_ownedComment.0" body="The amount of times the version has been downloaded since its creation" />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000168_42F5_4d22_AAF4_0BC7A44A6C0F" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000182_42F5_4d22_AAF4_0BC7A44A6C0F" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_89A0E661_9A0E_4ac6_8E82_B0E642DC6D5C" name="fileExtension">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000169_9A0E_4ac6_8E82_B0E642DC6D5C" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000183_9A0E_4ac6_8E82_B0E642DC6D5C" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_89A0E661_9A0E_4ac6_8E82_B0E642DC6D5C-_ownedComment.0" body="The file extension of the published package file (e.g. &quot;zip&quot;, &quot;kpar&quot;), without the leading dot. It is set by the packaging format of the Package's PackageType." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000170_9A0E_4ac6_8E82_B0E642DC6D5C" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000184_9A0E_4ac6_8E82_B0E642DC6D5C" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_BFB9588E_A91A_4546_978A_0B8A6F67EEE5" name="listed">
-            <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="EAID_LI000173_A91A_4546_978A_0B8A6F67EEE5" value="true" />
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000171_A91A_4546_978A_0B8A6F67EEE5" value="1" />
+            <defaultValue xmi:type="uml:LiteralBoolean" xmi:id="EAID_LI000187_A91A_4546_978A_0B8A6F67EEE5" value="true" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000185_A91A_4546_978A_0B8A6F67EEE5" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_BFB9588E_A91A_4546_978A_0B8A6F67EEE5-_ownedComment.0" body="Whether this specific version appears in search/browse results. Lets you hide one problematic release from discovery without touching any other version." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Boolean" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000172_A91A_4546_978A_0B8A6F67EEE5" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000186_A91A_4546_978A_0B8A6F67EEE5" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_DFF03201_3242_41f9_B6C9_64ED075102AD" name="publicationDate">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000173_3242_41f9_B6C9_64ED075102AD" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000187_3242_41f9_B6C9_64ED075102AD" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_DFF03201_3242_41f9_B6C9_64ED075102AD-_ownedComment.0" body="The date at which the version was uploaded or published to Forge" />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_5A174943_DF4B_4223_AB56_590429667355" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000174_3242_41f9_B6C9_64ED075102AD" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000188_3242_41f9_B6C9_64ED075102AD" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_AB62B06F_47B1_47ef_B653_2865DA5CCA74" name="readme">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000175_47B1_47ef_B653_2865DA5CCA74" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000189_47B1_47ef_B653_2865DA5CCA74" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_AB62B06F_47B1_47ef_B653_2865DA5CCA74-_ownedComment.0" body="An optional Markdown document, provided at publication time, that describes what this PackageVersion is and how to install and use it. It is displayed on the version's page in the Forge." />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_C534E138_F445_4552_9952_B51C7CBBCF3D" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000176_47B1_47ef_B653_2865DA5CCA74" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000190_47B1_47ef_B653_2865DA5CCA74" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_6E02912D_7674_4962_A055_CFED51B4CDB5" name="releaseNotes">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000177_7674_4962_A055_CFED51B4CDB5" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000191_7674_4962_A055_CFED51B4CDB5" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_6E02912D_7674_4962_A055_CFED51B4CDB5-_ownedComment.0" body="An optional Markdown document describing what changed in this PackageVersion compared with earlier versions, such as new features, fixes and breaking changes." />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_C534E138_F445_4552_9952_B51C7CBBCF3D" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000178_7674_4962_A055_CFED51B4CDB5" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000192_7674_4962_A055_CFED51B4CDB5" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_41A3B121_3829_4b60_80FB_C3B8E7769AA6" name="sizeInBytes">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000179_3829_4b60_80FB_C3B8E7769AA6" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000193_3829_4b60_80FB_C3B8E7769AA6" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_41A3B121_3829_4b60_80FB_C3B8E7769AA6-_ownedComment.0" body="The size of the published package file, in bytes." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#Integer" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000180_3829_4b60_80FB_C3B8E7769AA6" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000194_3829_4b60_80FB_C3B8E7769AA6" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_5E3DB552_5872_48f8_BDA3_4CB2ECE6BC69" name="version">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000181_5872_48f8_BDA3_4CB2ECE6BC69" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000195_5872_48f8_BDA3_4CB2ECE6BC69" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_5E3DB552_5872_48f8_BDA3_4CB2ECE6BC69-_ownedComment.0" body="The Semantic Version number that identifies this PackageVersion within its owning Package. It is unique among the versions of a Package and cannot be changed once published." />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_BB8D04C6_D6E1_4194_A374_6EB38EF8C1C7" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000182_5872_48f8_BDA3_4CB2ECE6BC69" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000196_5872_48f8_BDA3_4CB2ECE6BC69" value="1" />
           </ownedAttribute>
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst9A3C0C_3C75_42af_B423_BB1C28CD8A1F" association="EAID_289A3C0C_3C75_42af_B423_BB1C28CD8A1F" name="applicableLicenses" type="EAID_2D1413C5_3DAF_401b_8394_B797588023F3">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000183__3C75_42af_B423_BB1C28CD8A1F" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstF0B39E_D2F7_4cdf_8463_50DB921E3F21" association="EAID_1AF0B39E_D2F7_4cdf_8463_50DB921E3F21" name="qualityCheck" type="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000197__D2F7_4cdf_8463_50DB921E3F21" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstF0B39E_D2F7_4cdf_8463_50DB921E3F21-_ownedComment.0" body="The QualityChecks run against this PackageVersion." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000198__D2F7_4cdf_8463_50DB921E3F21" value="*" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst9A3C0C_3C75_42af_B423_BB1C28CD8A1F" association="EAID_289A3C0C_3C75_42af_B423_BB1C28CD8A1F" name="applicableLicense" type="EAID_2D1413C5_3DAF_401b_8394_B797588023F3">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000199__3C75_42af_B423_BB1C28CD8A1F" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst9A3C0C_3C75_42af_B423_BB1C28CD8A1F-_ownedComment.0" body="The Licenses that apply to this PackageVersion; each one applies in full. It is empty when no license has been declared." />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000184__3C75_42af_B423_BB1C28CD8A1F" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000200__3C75_42af_B423_BB1C28CD8A1F" value="*" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst2EA275_3C6D_4486_A474_A8A079042224" association="EAID_932EA275_3C6D_4486_A474_A8A079042224" name="dependsOn" type="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000201__3C6D_4486_A474_A8A079042224" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst2EA275_3C6D_4486_A474_A8A079042224-_ownedComment.0" body="The PackageVersions that this PackageVersion depends on and that must be resolved for it to be used." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000202__3C6D_4486_A474_A8A079042224" value="*" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_src2EA275_3C6D_4486_A474_A8A079042224" association="EAID_932EA275_3C6D_4486_A474_A8A079042224" isDerived="true" name="dependent" type="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000205__3C6D_4486_A474_A8A079042224" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src2EA275_3C6D_4486_A474_A8A079042224-_ownedComment.0" body="The PackageVersions that depend on this PackageVersion; the inverse of dependsOn, never set directly." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000206__3C6D_4486_A474_A8A079042224" value="*" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_88E567A2_4C86_4df5_B815_57A992FC2912-_ownedComment.0" body="Represents one specific, published release of a Package,  a single, frozen snapshot identified by its version number. Once published, a PackageVersion cannot be modified; correcting or updating anything about a release means publishing an entirely new PackageVersion, never editing an existing one. This is why everything describing &quot;what this release actually is&quot; lives here rather than on Package, which only carries the shared, never-changing identity." />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_1AF0B39E_D2F7_4cdf_8463_50DB921E3F21">
+          <memberEnd xmi:idref="EAID_dstF0B39E_D2F7_4cdf_8463_50DB921E3F21" />
+          <memberEnd xmi:idref="EAID_srcF0B39E_D2F7_4cdf_8463_50DB921E3F21" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_srcF0B39E_D2F7_4cdf_8463_50DB921E3F21" association="EAID_1AF0B39E_D2F7_4cdf_8463_50DB921E3F21" name="packageVersion" type="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000231__D2F7_4cdf_8463_50DB921E3F21" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_srcF0B39E_D2F7_4cdf_8463_50DB921E3F21-_ownedComment.0" body="The PackageVersion this QualityCheck was run against." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000232__D2F7_4cdf_8463_50DB921E3F21" value="1" />
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_932EA275_3C6D_4486_A474_A8A079042224">
+          <memberEnd xmi:idref="EAID_dst2EA275_3C6D_4486_A474_A8A079042224" />
+          <memberEnd xmi:idref="EAID_src2EA275_3C6D_4486_A474_A8A079042224" />
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_230199C8_76A7_4a35_8CD6_A3F9EEDAD982" name="ProfileLink">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_46C87A94_FD7C_4c30_8C86_5BC2292F3D79" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_D49CC3FC_62EC_404e_9B1E_879EA59D11FD" name="uri">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000187_62EC_404e_9B1E_879EA59D11FD" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000207_62EC_404e_9B1E_879EA59D11FD" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_D49CC3FC_62EC_404e_9B1E_879EA59D11FD-_ownedComment.0" body="The actual web address pointing to the Account's profile on the platform identified by the associated ProfileType" />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_22870794_6112_48be_B11D_0E5641FDBFF9" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000188_62EC_404e_9B1E_879EA59D11FD" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000208_62EC_404e_9B1E_879EA59D11FD" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst6CA9DA_2B68_4638_A050_F2C1D6256329" association="EAID_E46CA9DA_2B68_4638_A050_F2C1D6256329" name="profileType" type="EAID_A5813AB3_8596_4a27_9755_A3EC87649CF0">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000189__2B68_4638_A050_F2C1D6256329" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000209__2B68_4638_A050_F2C1D6256329" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst6CA9DA_2B68_4638_A050_F2C1D6256329-_ownedComment.0" body="The type of Profile that is being referenced" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000190__2B68_4638_A050_F2C1D6256329" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000210__2B68_4638_A050_F2C1D6256329" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_230199C8_76A7_4a35_8CD6_A3F9EEDAD982-_ownedComment.0" body="Represents the type of profile and the actual URI pointing to the online profile" />
         </packagedElement>
@@ -841,103 +972,144 @@
           <memberEnd xmi:idref="EAID_dst6CA9DA_2B68_4638_A050_F2C1D6256329" />
           <memberEnd xmi:idref="EAID_src6CA9DA_2B68_4638_A050_F2C1D6256329" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src6CA9DA_2B68_4638_A050_F2C1D6256329" association="EAID_E46CA9DA_2B68_4638_A050_F2C1D6256329" name="profileLink" type="EAID_230199C8_76A7_4a35_8CD6_A3F9EEDAD982">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000199__2B68_4638_A050_F2C1D6256329" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000200__2B68_4638_A050_F2C1D6256329" value="*" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000219__2B68_4638_A050_F2C1D6256329" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src6CA9DA_2B68_4638_A050_F2C1D6256329-_ownedComment.0" body="The ProfileLinks that point to a profile on this ProfileType's platform." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000220__2B68_4638_A050_F2C1D6256329" value="*" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Association" xmi:id="EAID_7C19B56E_EDEF_4ae8_9DFA_BB957BFD237E">
           <memberEnd xmi:idref="EAID_dst19B56E_EDEF_4ae8_9DFA_BB957BFD237E" />
           <memberEnd xmi:idref="EAID_src19B56E_EDEF_4ae8_9DFA_BB957BFD237E" />
           <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src19B56E_EDEF_4ae8_9DFA_BB957BFD237E" association="EAID_7C19B56E_EDEF_4ae8_9DFA_BB957BFD237E" name="owner" type="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000191__EDEF_4ae8_9DFA_BB957BFD237E" value="1" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000192__EDEF_4ae8_9DFA_BB957BFD237E" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000211__EDEF_4ae8_9DFA_BB957BFD237E" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src19B56E_EDEF_4ae8_9DFA_BB957BFD237E-_ownedComment.0" body="The Scope that owns the ProfileLink." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000212__EDEF_4ae8_9DFA_BB957BFD237E" value="1" />
           </ownedEnd>
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_A5813AB3_8596_4a27_9755_A3EC87649CF0" name="ProfileType">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_21E611BF_7A72_4951_A2D1_7CBB49E60143" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
-          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_6268AF10_C453_4cd4_9B02_C62B44703FB8" name="LogoBlobReference">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000193_C453_4cd4_9B02_C62B44703FB8" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_6268AF10_C453_4cd4_9B02_C62B44703FB8" name="logoBlobReference">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000213_C453_4cd4_9B02_C62B44703FB8" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_6268AF10_C453_4cd4_9B02_C62B44703FB8-_ownedComment.0" body="An optional reference to the binary image data for a ProfileType's logo, a pointer to where the actual image bytes live in external blob storage." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000194_C453_4cd4_9B02_C62B44703FB8" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000214_C453_4cd4_9B02_C62B44703FB8" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_F210216A_54DC_4556_A7BC_A5AC6A2608A7" name="name">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000195_54DC_4556_A7BC_A5AC6A2608A7" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000215_54DC_4556_A7BC_A5AC6A2608A7" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_F210216A_54DC_4556_A7BC_A5AC6A2608A7-_ownedComment.0" body="The name of the profile type" />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000196_54DC_4556_A7BC_A5AC6A2608A7" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000216_54DC_4556_A7BC_A5AC6A2608A7" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_A5813AB3_8596_4a27_9755_A3EC87649CF0-_ownedComment.0" body="Identifies a distinct online platform where an Scope can maintain a professional or social presence; e.g. a professional networking site, a code-hosting platform, a social media site, or an organization or personal web site." />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" name="QualityCheck">
+          <generalization xmi:type="uml:Generalization" xmi:id="EAID_7C54FD19_FC48_4B3B_9274_6F9DE1DFD6D9" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_5F1C33A7_F9E7_4e9c_A85E_24B02CED5154" name="log">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000221_F9E7_4e9c_A85E_24B02CED5154" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_5F1C33A7_F9E7_4e9c_A85E_24B02CED5154-_ownedComment.0" body="The textual output produced while the QualityCheck ran, used to diagnose a FAILED status." />
+            <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000222_F9E7_4e9c_A85E_24B02CED5154" value="1" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_CC175048_EE45_43f5_B867_69D13DCB10D9" name="status" type="EAID_6E741D82_E1D6_411c_B233_6BD9C410C494">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000223_EE45_43f5_B867_69D13DCB10D9" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_CC175048_EE45_43f5_B867_69D13DCB10D9-_ownedComment.0" body="The current state of the QualityCheck in its lifecycle, typed as QualityCheckStatusKind." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000224_EE45_43f5_B867_69D13DCB10D9" value="1" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_CE435432_C7CC_4781_8835_EF152A76F06C" isDerived="true" name="title">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000225_C7CC_4781_8835_EF152A76F06C" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_CE435432_C7CC_4781_8835_EF152A76F06C-_ownedComment.0" body="The display title of the QualityCheck, derived from the name of its qualityCheckType." />
+            <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000226_C7CC_4781_8835_EF152A76F06C" value="1" />
+          </ownedAttribute>
+          <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst5B17D4_C1D0_4c9a_8C01_11CAD1906AFC" association="EAID_805B17D4_C1D0_4c9a_8C01_11CAD1906AFC" name="qualityCheckType" type="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000229__C1D0_4c9a_8C01_11CAD1906AFC" value="1" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst5B17D4_C1D0_4c9a_8C01_11CAD1906AFC-_ownedComment.0" body="The QualityCheckType this QualityCheck is an execution of." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000230__C1D0_4c9a_8C01_11CAD1906AFC" value="1" />
+          </ownedAttribute>
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672-_ownedComment.0" body="One execution of a QualityCheckType against a PackageVersion, recording its progress, outcome and output." />
+        </packagedElement>
+        <packagedElement xmi:type="uml:Association" xmi:id="EAID_805B17D4_C1D0_4c9a_8C01_11CAD1906AFC">
+          <memberEnd xmi:idref="EAID_dst5B17D4_C1D0_4c9a_8C01_11CAD1906AFC" />
+          <memberEnd xmi:idref="EAID_src5B17D4_C1D0_4c9a_8C01_11CAD1906AFC" />
+          <ownedEnd xmi:type="uml:Property" xmi:id="EAID_src5B17D4_C1D0_4c9a_8C01_11CAD1906AFC" association="EAID_805B17D4_C1D0_4c9a_8C01_11CAD1906AFC" name="qualityCheck" type="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672">
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000235__C1D0_4c9a_8C01_11CAD1906AFC" />
+            <ownedComment xmi:type="uml:Comment" xmi:id="EAID_src5B17D4_C1D0_4c9a_8C01_11CAD1906AFC-_ownedComment.0" body="The QualityChecks that are executions of this QualityCheckType." />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000236__C1D0_4c9a_8C01_11CAD1906AFC" value="*" />
+          </ownedEnd>
+        </packagedElement>
+        <packagedElement xmi:type="uml:Class" xmi:id="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89" name="QualityCheckType">
+          <generalization xmi:type="uml:Generalization" xmi:id="EAID_5C2EB0DA_2D95_40ab_8EEC_308378554411" general="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
+          <ownedComment xmi:type="uml:Comment" xmi:id="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89-_ownedComment.0" body="A kind of automated quality check that Forge can run against a PackageVersion, identified by the name and shortName it inherits from Namespace." />
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29" isAbstract="true" name="Scope">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_C714F267_A238_4de7_B4C3_E05CBF82DD9D" general="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_73BA90A1_0569_48ac_82E7_27B0421290FB" name="billingEmail">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000201_0569_48ac_82E7_27B0421290FB" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000237_0569_48ac_82E7_27B0421290FB" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_73BA90A1_0569_48ac_82E7_27B0421290FB-_ownedComment.0" body="The email address to which billing information will be sent, such as invoices and reminders" />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000202_0569_48ac_82E7_27B0421290FB" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000238_0569_48ac_82E7_27B0421290FB" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_32B9DDDF_0FF1_4922_9BFC_58D6204BBF0B" name="defaultPackageVisibility" type="EAID_09D68D98_A5CD_401f_A176_FCBDA91A47F2">
-            <defaultValue xmi:type="uml:LiteralString" xmi:id="EAID_LI000205_0FF1_4922_9BFC_58D6204BBF0B" value="PRIVATE" />
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000203_0FF1_4922_9BFC_58D6204BBF0B" value="1" />
+            <defaultValue xmi:type="uml:LiteralString" xmi:id="EAID_LI000241_0FF1_4922_9BFC_58D6204BBF0B" value="PRIVATE" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000239_0FF1_4922_9BFC_58D6204BBF0B" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_32B9DDDF_0FF1_4922_9BFC_58D6204BBF0B-_ownedComment.0" body="The default visibility of a scope, this can only be set by the administrator(s) or owner of the Scope" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000204_0FF1_4922_9BFC_58D6204BBF0B" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000240_0FF1_4922_9BFC_58D6204BBF0B" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_A3370745_185E_4a8b_BF80_3C9CE8B4B7CE" name="email">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000205_185E_4a8b_BF80_3C9CE8B4B7CE" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000241_185E_4a8b_BF80_3C9CE8B4B7CE" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_A3370745_185E_4a8b_BF80_3C9CE8B4B7CE-_ownedComment.0" body="The email address where the Scope can be reached for anything unrelated to billing." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000206_185E_4a8b_BF80_3C9CE8B4B7CE" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000242_185E_4a8b_BF80_3C9CE8B4B7CE" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_3A696494_7AB4_4608_95BD_E60428D81D1B" name="origin">
-            <defaultValue xmi:type="uml:LiteralString" xmi:id="EAID_LI000209_7AB4_4608_95BD_E60428D81D1B" value="local" />
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000207_7AB4_4608_95BD_E60428D81D1B" value="1" />
+            <defaultValue xmi:type="uml:LiteralString" xmi:id="EAID_LI000245_7AB4_4608_95BD_E60428D81D1B" value="local" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000243_7AB4_4608_95BD_E60428D81D1B" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_3A696494_7AB4_4608_95BD_E60428D81D1B-_ownedComment.0" body="Denotes whether the Scope was created local to this Forge instance, or whether it was proxied from another location. When the value states  &quot;local&quot;, then it is local to the current Forge instance, otherwise the value needs to be a URI pointing to the location it was proxied from." />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000208_7AB4_4608_95BD_E60428D81D1B" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000244_7AB4_4608_95BD_E60428D81D1B" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_98A41878_8269_4533_A0B2_0F3F7989F334" name="status" type="EAID_9A028E25_FC70_4657_AB28_7A637060D7AA">
-            <defaultValue xmi:type="uml:LiteralString" xmi:id="EAID_LI000211_8269_4533_A0B2_0F3F7989F334" value="ACTIVE" />
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000209_8269_4533_A0B2_0F3F7989F334" value="1" />
+            <defaultValue xmi:type="uml:LiteralString" xmi:id="EAID_LI000247_8269_4533_A0B2_0F3F7989F334" value="ACTIVE" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000245_8269_4533_A0B2_0F3F7989F334" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_98A41878_8269_4533_A0B2_0F3F7989F334-_ownedComment.0" body="The status of the Scope, when the Scope is an Account, inactive means the user that cannot login anymore. When the scope is an Organization, packages can no longer be published or uploaded, nor any PackageVersions" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000210_8269_4533_A0B2_0F3F7989F334" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000246_8269_4533_A0B2_0F3F7989F334" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_2F9A52BC_EA1F_4af4_B07C_0FA5005BCF26" name="website">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000211_EA1F_4af4_B07C_0FA5005BCF26" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000247_EA1F_4af4_B07C_0FA5005BCF26" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_2F9A52BC_EA1F_4af4_B07C_0FA5005BCF26-_ownedComment.0" body="The uri of the website of the scope" />
             <type xmi:type="uml:PrimitiveType" href="mycelium-commonprimitives.xmi#EAID_22870794_6112_48be_B11D_0E5641FDBFF9" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000212_EA1F_4af4_B07C_0FA5005BCF26" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000248_EA1F_4af4_B07C_0FA5005BCF26" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst26755C_2E18_40f0_ABC3_15487E120A45" association="EAID_1B26755C_2E18_40f0_ABC3_15487E120A45" name="primaryAddress" type="EAID_5E20ADE8_09B7_4fdd_993D_A80F2328C5AE">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000213__2E18_40f0_ABC3_15487E120A45" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000249__2E18_40f0_ABC3_15487E120A45" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst26755C_2E18_40f0_ABC3_15487E120A45-_ownedComment.0" body="The primary address of the Scope" />
             <subsettedProperty xmi:idref="EAID_dst71ABB8_0FA0_4c8c_BB03_2A1FCAD7F07E" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000214__2E18_40f0_ABC3_15487E120A45" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000250__2E18_40f0_ABC3_15487E120A45" value="1" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dstAF0422_E33E_4c34_AA14_D530733FFD0B" aggregation="composite" association="EAID_51AF0422_E33E_4c34_AA14_D530733FFD0B" name="ownedPackage" type="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000215__E33E_4c34_AA14_D530733FFD0B" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000251__E33E_4c34_AA14_D530733FFD0B" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dstAF0422_E33E_4c34_AA14_D530733FFD0B-_ownedComment.0" body="The packages that are owned by the Scope" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000216__E33E_4c34_AA14_D530733FFD0B" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000252__E33E_4c34_AA14_D530733FFD0B" value="*" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst19B56E_EDEF_4ae8_9DFA_BB957BFD237E" aggregation="composite" association="EAID_7C19B56E_EDEF_4ae8_9DFA_BB957BFD237E" name="profileLink" type="EAID_230199C8_76A7_4a35_8CD6_A3F9EEDAD982">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000217__EDEF_4ae8_9DFA_BB957BFD237E" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000253__EDEF_4ae8_9DFA_BB957BFD237E" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst19B56E_EDEF_4ae8_9DFA_BB957BFD237E-_ownedComment.0" body="The ProfileLinks that are owned by the Scope" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000218__EDEF_4ae8_9DFA_BB957BFD237E" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000254__EDEF_4ae8_9DFA_BB957BFD237E" value="*" />
           </ownedAttribute>
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_dst71ABB8_0FA0_4c8c_BB03_2A1FCAD7F07E" aggregation="composite" association="EAID_E671ABB8_0FA0_4c8c_BB03_2A1FCAD7F07E" name="address" type="EAID_5E20ADE8_09B7_4fdd_993D_A80F2328C5AE">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000219__0FA0_4c8c_BB03_2A1FCAD7F07E" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000255__0FA0_4c8c_BB03_2A1FCAD7F07E" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_dst71ABB8_0FA0_4c8c_BB03_2A1FCAD7F07E-_ownedComment.0" body="The addresses that are owned or contained by the Scope" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000220__0FA0_4c8c_BB03_2A1FCAD7F07E" value="*" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000256__0FA0_4c8c_BB03_2A1FCAD7F07E" value="*" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29-_ownedComment.0" body="The common abstraction shared by Account and Organization that makes sure Packages can be stored and that names and shortnames of scopes and packages owned or contained by the scopes are globally unique." />
         </packagedElement>
         <packagedElement xmi:type="uml:Class" xmi:id="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D" name="Tag">
           <generalization xmi:type="uml:Generalization" xmi:id="EAID_4287E459_4213_4ac1_9C15_DC40B2019037" general="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
           <ownedAttribute xmi:type="uml:Property" xmi:id="EAID_969CFA62_079A_4551_A43D_88F5EA5FF592" name="name">
-            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000221_079A_4551_A43D_88F5EA5FF592" value="1" />
+            <lowerValue xmi:type="uml:LiteralInteger" xmi:id="EAID_LI000257_079A_4551_A43D_88F5EA5FF592" value="1" />
             <ownedComment xmi:type="uml:Comment" xmi:id="EAID_969CFA62_079A_4551_A43D_88F5EA5FF592-_ownedComment.0" body="the tag's text value, stored as a String. Unique after normalisation; what's displayed and matched against in search/autocomplete" />
             <type xmi:type="uml:PrimitiveType" href="http://www.omg.org/spec/UML/20161101/PrimitiveTypes.xmi#String" />
-            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000222_079A_4551_A43D_88F5EA5FF592" value="1" />
+            <upperValue xmi:type="uml:LiteralUnlimitedNatural" xmi:id="EAID_LI000258_079A_4551_A43D_88F5EA5FF592" value="1" />
           </ownedAttribute>
           <ownedComment xmi:type="uml:Comment" xmi:id="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D-_ownedComment.0" body="A short, free-text label a user can attach to a Package to describe what it relates to, used for search, filtering, and facet counts. It's normalised (lowercased, spaces→hyphens) and deduplicated on write." />
           <ownedRule xmi:type="uml:Constraint" xmi:id="EAID_OR000000_7D03_4de8_BC66_066A0EC0DF2D" name="uniqueName">
@@ -1081,7 +1253,7 @@
 					<Generalization xmi:id="EAID_4287E459_4213_4ac1_9C15_DC40B2019037" start="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 					<Generalization xmi:id="EAID_46C87A94_FD7C_4c30_8C86_5BC2292F3D79" start="EAID_230199C8_76A7_4a35_8CD6_A3F9EEDAD982" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 					<Generalization xmi:id="EAID_6C6595DB_EBEA_47b6_BA53_439D352707D4" start="EAID_A94A65F7_045C_49d9_9307_1DBFF810C3F4" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
-					<Generalization xmi:id="EAID_74B98476_921E_492f_9E67_BAE9745882B7" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
+					<Generalization xmi:id="EAID_7C54FD19_FC48_4B3B_9274_6F9DE1DFD6D9" start="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 					<Generalization xmi:id="EAID_7CB0429C_03A6_4deb_A59A_B3CC15E2F704" start="EAID_795DCA68_B91A_4f22_80F4_8AB8C8705FAE" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 					<Generalization xmi:id="EAID_F32B5E2F_2F09_4c85_BEED_6E77F47C448C" start="EAID_5E20ADE8_09B7_4fdd_993D_A80F2328C5AE" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 				</links>
@@ -1239,6 +1411,78 @@
 						<styleex value="IsLiteral=1;volatile=0;union=0;" />
 						<tags />
 						<xrefs value="$XREFPROP=$XID={8881CBE2-B353-43a6-87E3-F98D4309B8A6}$XID;$NAM=Stereotypes$NAM;$TYP=attribute property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=enum;@ENDSTEREO;$DES;$CLT={FC25FA96-6C00-4738-9CBB-1098F0AE6CD3}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;" />
+					</attribute>
+				</attributes>
+			</element>
+  <element xmi:idref="EAID_6E741D82_E1D6_411c_B233_6BD9C410C494" xmi:type="uml:Enumeration" name="QualityCheckStatusKind" scope="public" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<model package="EAPK_6E9B5A1A_A344_457b_906A_E3D514EC350D" tpos="0" ea_localid="936" ea_eleType="element" />
+				<properties documentation="The lifecycle state of a QualityCheck." isSpecification="false" sType="Enumeration" nType="0" scope="public" isRoot="false" isLeaf="false" isAbstract="false" />
+				<project author="atheate" version="1.0" phase="1.0" created="2026-12-08 13:15:56" modified="2026-12-08 13:16:31" complexity="1" status="Proposed" />
+				<code gentype="&lt;none&gt;" />
+				<style appearance="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;" />
+				<tags />
+				<xrefs />
+				<extendedProperties tagged="0" package_name="Common" />
+				<attributes>
+					<attribute xmi:idref="EAID_BA0752CE_3D91_4538_9DD6_C9FF8863865F" name="PENDING" scope="Public">
+						<initial />
+						<documentation value="Assertion that the QualityCheck is scheduled but has not started." />
+						<model ea_localid="539" ea_guid="{BA0752CE-3D91-4538-9DD6-C9FF8863865F}" />
+						<properties collection="false" static="0" duplicates="0" changeability="changeable" />
+						<coords ordered="0" />
+						<containment containment="Not Specified" position="0" />
+						<stereotype />
+						<bounds lower="1" upper="1" />
+						<options />
+						<style />
+						<styleex value="IsLiteral=1;volatile=0;" />
+						<tags />
+						<xrefs />
+					</attribute>
+					<attribute xmi:idref="EAID_C7102652_8EB4_44de_B572_54926997025E" name="RUNNING" scope="Public">
+						<initial />
+						<documentation value="Assertion that the QualityCheck is executing." />
+						<model ea_localid="540" ea_guid="{C7102652-8EB4-44de-B572-54926997025E}" />
+						<properties collection="false" static="0" duplicates="0" changeability="changeable" />
+						<coords ordered="0" />
+						<containment containment="Not Specified" position="1" />
+						<stereotype />
+						<bounds lower="1" upper="1" />
+						<options />
+						<style />
+						<styleex value="IsLiteral=1;volatile=0;" />
+						<tags />
+						<xrefs />
+					</attribute>
+					<attribute xmi:idref="EAID_FCFF2855_369B_45bd_B9A8_470549D2CA50" name="PASSED" scope="Public">
+						<initial />
+						<documentation value="Assertion that the QualityCheck completed and the PackageVersion satisfied it." />
+						<model ea_localid="541" ea_guid="{FCFF2855-369B-45bd-B9A8-470549D2CA50}" />
+						<properties collection="false" static="0" duplicates="0" changeability="changeable" />
+						<coords ordered="0" />
+						<containment containment="Not Specified" position="2" />
+						<stereotype />
+						<bounds lower="1" upper="1" />
+						<options />
+						<style />
+						<styleex value="IsLiteral=1;volatile=0;" />
+						<tags />
+						<xrefs />
+					</attribute>
+					<attribute xmi:idref="EAID_54DDF55E_7057_49d1_AAF4_839A5400E5E8" name="FAILED" scope="Public">
+						<initial />
+						<documentation value="Assertion that the QualityCheck completed and the PackageVersion did not satisfy it." />
+						<model ea_localid="542" ea_guid="{54DDF55E-7057-49d1-AAF4-839A5400E5E8}" />
+						<properties collection="false" static="0" duplicates="0" changeability="changeable" />
+						<coords ordered="0" />
+						<containment containment="Not Specified" position="3" />
+						<stereotype />
+						<bounds lower="1" upper="1" />
+						<options />
+						<style />
+						<styleex value="IsLiteral=1;volatile=0;" />
+						<tags />
+						<xrefs />
 					</attribute>
 				</attributes>
 			</element>
@@ -1547,7 +1791,7 @@
 						<tags />
 						<xrefs value="$XREFPROP=$XID={4848B341-511F-49bd-BDAC-A2383E4FF33F}$XID;$NAM=Stereotypes$NAM;$TYP=attribute property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=index;FQName=Mycelium::index;@ENDSTEREO;$DES;$CLT={C2F6FF93-7B10-437a-8A7B-DDCD5F120E5F}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;$XREFPROP=$XID={CD10B5B9-98C8-4a2b-8216-FFD27335F97B}$XID;$NAM=CustomProperties$NAM;$TYP=attribute property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@PROP=@NAME=isID@ENDNAME;@TYPE=Boolean@ENDTYPE;@VALU=0@ENDVALU;@PRMT=@ENDPRMT;@ENDPROP;$DES;$CLT={C2F6FF93-7B10-437a-8A7B-DDCD5F120E5F}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;" />
 					</attribute>
-					<attribute xmi:idref="EAID_011DC793_E760_475c_B930_D338B5356217" name="permissions" scope="Public">
+					<attribute xmi:idref="EAID_011DC793_E760_475c_B930_D338B5356217" name="permission" scope="Public">
 						<initial />
 						<documentation value="the set of permissions that define what can be done with the API key on behalf of the Account that owns the API key." />
 						<model ea_localid="413" ea_guid="{011DC793-E760-475c-B930-D338B5356217}" />
@@ -1625,7 +1869,7 @@
 						<tags />
 						<xrefs />
 					</attribute>
-					<attribute xmi:idref="EAID_A43279BE_D2FF_46df_886C_F3AA4A6DDAF5" name="Alpha3Code" scope="Public">
+					<attribute xmi:idref="EAID_A43279BE_D2FF_46df_886C_F3AA4A6DDAF5" name="alpha3Code" scope="Public">
 						<initial />
 						<documentation value="The three-letter ISO 3166-1 alpha-3 code (e.g. &quot;USA&quot;, &quot;NLD&quot;). A less compact but sometimes more readable alternative to alpha2, used in contexts (like some ISO and shipping standards) that prefer it." />
 						<model ea_localid="417" ea_guid="{A43279BE-D2FF-46df-886C-F3AA4A6DDAF5}" />
@@ -1640,7 +1884,7 @@
 						<tags />
 						<xrefs />
 					</attribute>
-					<attribute xmi:idref="EAID_1C566C14_B1D0_4046_A2B0_78434ACD1F62" name="Name" scope="Public">
+					<attribute xmi:idref="EAID_1C566C14_B1D0_4046_A2B0_78434ACD1F62" name="name" scope="Public">
 						<initial />
 						<documentation value="The country's full official name (e.g. &quot;The Neterlands&quot;), used for display purposes." />
 						<model ea_localid="418" ea_guid="{1C566C14-B1D0-4046-A2B0-78434ACD1F62}" />
@@ -1655,7 +1899,7 @@
 						<tags />
 						<xrefs value="$XREFPROP=$XID={5ABF1EC5-E757-456f-AA20-FBA8CCA48C44}$XID;$NAM=Stereotypes$NAM;$TYP=attribute property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=index;FQName=Mycelium::index;@ENDSTEREO;$DES;$CLT={1C566C14-B1D0-4046-A2B0-78434ACD1F62}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;$XREFPROP=$XID={BE46BFDB-5CB7-4f34-BB87-BBA77671D81E}$XID;$NAM=CustomProperties$NAM;$TYP=attribute property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@PROP=@NAME=isID@ENDNAME;@TYPE=Boolean@ENDTYPE;@VALU=0@ENDVALU;@PRMT=@ENDPRMT;@ENDPROP;$DES;$CLT={1C566C14-B1D0-4046-A2B0-78434ACD1F62}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;" />
 					</attribute>
-					<attribute xmi:idref="EAID_1F1F6D7B_7983_497f_A3EF_DC0B785AA91C" name="NumericCode" scope="Public">
+					<attribute xmi:idref="EAID_1F1F6D7B_7983_497f_A3EF_DC0B785AA91C" name="numericCode" scope="Public">
 						<initial />
 						<documentation value="The three-digit ISO 3166-1 numeric code (e.g. &quot;840&quot; for the United States), stored as a zero-padded string rather than an integer so leading zeros (like &quot;032&quot; for Argentina) aren't silently dropped. Useful for interoperating with older or numeric-only systems." />
 						<model ea_localid="419" ea_guid="{1F1F6D7B-7983-497f-A3EF-DC0B785AA91C}" />
@@ -1721,6 +1965,9 @@
 					<Association xmi:id="EAID_C0BAC129_B9B2_4163_B8AC_4DB9B7430E0C" start="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" end="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D" />
 					<Association xmi:id="EAID_C8695154_E9D7_48d8_887D_FAFCDDA173E1" start="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" end="EAID_A94A65F7_045C_49d9_9307_1DBFF810C3F4" />
 					<Association xmi:id="EAID_D0A67767_8BA4_4ed8_A805_BFC11AB57F42" start="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" end="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80" />
+					<Aggregation xmi:id="EAID_41BA1632_7819_4311_A438_A1FC0480C43C" start="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89" end="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" />
+					<Aggregation xmi:id="EAID_4F7584E8_D3A0_44e0_915F_47B0CE7EFDAE" start="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" end="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" />
+					<Aggregation xmi:id="EAID_77BAABA3_8033_4105_AEEC_0578D485E9E1" start="EAID_2D1413C5_3DAF_401b_8394_B797588023F3" end="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" />
 				</links>
 			</element>
   <element xmi:idref="EAID_95D42105_4640_4742_8548_6498D87AB908" xmi:type="uml:Class" name="Invitation" scope="public" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
@@ -1733,7 +1980,7 @@
 				<xrefs />
 				<extendedProperties tagged="0" package_name="Packaging" />
 				<attributes>
-					<attribute xmi:idref="EAID_E3F82141_2DBE_4300_B7D9_A82A0816AFB2" name="experiesAt" scope="Public">
+					<attribute xmi:idref="EAID_E3F82141_2DBE_4300_B7D9_A82A0816AFB2" name="expiresAt" scope="Public">
 						<initial />
 						<documentation value="The DateTime at which the Invitation expires.&#xA;" />
 						<model ea_localid="421" ea_guid="{E3F82141-2DBE-4300-B7D9-A82A0816AFB2}" />
@@ -1836,6 +2083,7 @@
 				</constraints>
 				<links>
 					<Generalization xmi:id="EAID_438A9EA3_7B6A_4cbf_A99B_0101653FF18E" start="EAID_2D1413C5_3DAF_401b_8394_B797588023F3" end="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
+					<Aggregation xmi:id="EAID_77BAABA3_8033_4105_AEEC_0578D485E9E1" start="EAID_2D1413C5_3DAF_401b_8394_B797588023F3" end="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" />
 					<Association xmi:id="EAID_289A3C0C_3C75_42af_B423_BB1C28CD8A1F" start="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" end="EAID_2D1413C5_3DAF_401b_8394_B797588023F3" />
 				</links>
 			</element>
@@ -1849,6 +2097,24 @@
 				<xrefs />
 				<extendedProperties tagged="0" package_name="Packaging" />
 				<attributes>
+					<attribute xmi:idref="EAID_E52E30BE_A97B_4636_A10A_C60330F0F81F" name="fullName" scope="Public">
+						<initial />
+						<documentation value="The computed full name of the current Namespace." />
+						<model ea_localid="544" ea_guid="{E52E30BE-A97B-4636-A10A-C60330F0F81F}" />
+						<properties type="String" derived="1" collection="false" static="0" duplicates="0" changeability="changeable" />
+						<coords ordered="0" />
+						<containment containment="Not Specified" position="2" />
+						<stereotype />
+						<bounds lower="1" upper="1" />
+						<options />
+						<style />
+						<styleex value="volatile=0;union=0;" />
+						<tags />
+						<Constraints>
+							<Constraint name="Namespace.allInstances()-&gt;isUnique(fullName)" />
+						</Constraints>
+						<xrefs />
+					</attribute>
 					<attribute xmi:idref="EAID_4F9CE1B0_75B2_4f0f_96BE_251F42265A8D" name="name" scope="Public">
 						<initial />
 						<documentation value="A human readable character string in English by which a Namespace instance can be referred to.&#xA;&#xA;e.g. an Organization's full legal or display name, an Account's chosen display name, a Package's full name, or the Forge's own instance name. Mandatory, and globally unique across every Namespace subtype." />
@@ -1862,9 +2128,6 @@
 						<style />
 						<styleex value="volatile=0;union=0;" />
 						<tags />
-						<Constraints>
-							<Constraint name="Namespace.allInstances()-&gt;isUnique(name)" type="Invariant" />
-						</Constraints>
 						<xrefs value="$XREFPROP=$XID={C1D86D6F-A023-4e70-A33F-106FAC42FCE6}$XID;$NAM=Stereotypes$NAM;$TYP=attribute property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=index;FQName=Mycelium::index;@ENDSTEREO;$DES;$CLT={4F9CE1B0-75B2-4f0f-96BE-251F42265A8D}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;$XREFPROP=$XID={E65BB8B5-5777-4496-9A23-C99120728852}$XID;$NAM=CustomProperties$NAM;$TYP=attribute property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@PROP=@NAME=isID@ENDNAME;@TYPE=Boolean@ENDTYPE;@VALU=0@ENDVALU;@PRMT=@ENDPRMT;@ENDPROP;$DES;$CLT={4F9CE1B0-75B2-4f0f-96BE-251F42265A8D}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;" />
 					</attribute>
 					<attribute xmi:idref="EAID_89C8F800_EE59_4169_853B_B38E6B1857AC" name="shortName" scope="Public">
@@ -1892,6 +2155,7 @@
 					<Generalization xmi:id="EAID_32E4DAB9_30D9_4978_9DFF_5B8A6ACE75D9" start="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 					<Generalization xmi:id="EAID_389F2B23_2132_4176_9EDC_8717B37B580A" start="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" end="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
 					<Generalization xmi:id="EAID_438A9EA3_7B6A_4cbf_A99B_0101653FF18E" start="EAID_2D1413C5_3DAF_401b_8394_B797588023F3" end="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
+					<Generalization xmi:id="EAID_5C2EB0DA_2D95_40ab_8EEC_308378554411" start="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89" end="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
 					<Generalization xmi:id="EAID_C33B88E5_0A4D_4362_B8D9_59494CD4871B" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
 					<Generalization xmi:id="EAID_C714F267_A238_4de7_B4C3_E05CBF82DD9D" start="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29" end="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
 				</links>
@@ -1906,7 +2170,7 @@
 				<xrefs />
 				<extendedProperties tagged="0" package_name="Packaging" />
 				<attributes>
-					<attribute xmi:idref="EAID_E5B41B55_58F3_4126_95AF_CE345EBA0D36" name="LogoBlobReference" scope="Public">
+					<attribute xmi:idref="EAID_E5B41B55_58F3_4126_95AF_CE345EBA0D36" name="logoBlobReference" scope="Public">
 						<initial />
 						<documentation value="An optional reference to the binary image data for an Organization's profile picture, a pointer to where the actual image bytes live in external blob storage&#xA;" />
 						<model ea_localid="426" ea_guid="{E5B41B55-58F3-4126-95AF-CE345EBA0D36}" />
@@ -2095,7 +2359,6 @@
 					<Association xmi:id="EAID_4010BE38_3F02_4f31_AB54_D3C754FAC7FE" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80" />
 					<Association xmi:id="EAID_42D430BA_78D2_40fb_BDA1_CA46BFB7B95E" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D" />
 					<Association xmi:id="EAID_542A162D_DE42_4b01_9B5F_17A7DA9D182F" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80" />
-					<Generalization xmi:id="EAID_74B98476_921E_492f_9E67_BAE9745882B7" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 					<Association xmi:id="EAID_7BEAA194_978B_4aa5_BEBC_DC3C38829711" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" />
 					<Generalization xmi:id="EAID_C33B88E5_0A4D_4362_B8D9_59494CD4871B" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
 					<Association xmi:id="EAID_51AF0422_E33E_4c34_AA14_D530733FFD0B" start="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29" end="EAID_65683CA4_032F_457d_B996_A3893C4293CA" />
@@ -2340,9 +2603,12 @@
 					</attribute>
 				</attributes>
 				<links>
+					<Association xmi:id="EAID_1AF0B39E_D2F7_4cdf_8463_50DB921E3F21" start="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" end="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" />
 					<Generalization xmi:id="EAID_211AAB8E_013F_4812_8612_AC546F13C330" start="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 					<Association xmi:id="EAID_289A3C0C_3C75_42af_B423_BB1C28CD8A1F" start="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" end="EAID_2D1413C5_3DAF_401b_8394_B797588023F3" />
+					<Association xmi:id="EAID_932EA275_3C6D_4486_A474_A8A079042224" start="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" end="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" />
 					<Association xmi:id="EAID_7BEAA194_978B_4aa5_BEBC_DC3C38829711" start="EAID_65683CA4_032F_457d_B996_A3893C4293CA" end="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" />
+					<Association xmi:id="EAID_932EA275_3C6D_4486_A474_A8A079042224" start="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" end="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" />
 				</links>
 			</element>
   <element xmi:idref="EAID_230199C8_76A7_4a35_8CD6_A3F9EEDAD982" xmi:type="uml:Class" name="ProfileLink" scope="public" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
@@ -2387,7 +2653,7 @@
 				<xrefs />
 				<extendedProperties tagged="0" package_name="Packaging" />
 				<attributes>
-					<attribute xmi:idref="EAID_6268AF10_C453_4cd4_9B02_C62B44703FB8" name="LogoBlobReference" scope="Public">
+					<attribute xmi:idref="EAID_6268AF10_C453_4cd4_9B02_C62B44703FB8" name="logoBlobReference" scope="Public">
 						<initial />
 						<documentation value="An optional reference to the binary image data for a ProfileType's logo, a pointer to where the actual image bytes live in external blob storage." />
 						<model ea_localid="439" ea_guid="{6268AF10-C453-4cd4-9B02-C62B44703FB8}" />
@@ -2422,6 +2688,84 @@
 					<Generalization xmi:id="EAID_21E611BF_7A72_4951_A2D1_7CBB49E60143" start="EAID_A5813AB3_8596_4a27_9755_A3EC87649CF0" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
 					<Association xmi:id="EAID_8410489B_3E2E_4795_AA63_0F70D1AB3F3A" start="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" end="EAID_A5813AB3_8596_4a27_9755_A3EC87649CF0" />
 					<Association xmi:id="EAID_E46CA9DA_2B68_4638_A050_F2C1D6256329" start="EAID_230199C8_76A7_4a35_8CD6_A3F9EEDAD982" end="EAID_A5813AB3_8596_4a27_9755_A3EC87649CF0" />
+				</links>
+			</element>
+  <element xmi:idref="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" xmi:type="uml:Class" name="QualityCheck" scope="public" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<model package="EAPK_A652ED1F_50A3_4d46_9DA8_6BB8DCE482B7" tpos="0" ea_localid="934" ea_eleType="element" />
+				<properties documentation="One execution of a QualityCheckType against a PackageVersion, recording its progress, outcome and output." isSpecification="false" sType="Class" nType="0" scope="public" isRoot="false" isLeaf="false" isAbstract="false" isActive="false" />
+				<project author="atheate" version="1.0" phase="1.0" created="2026-12-08 13:11:05" modified="2026-12-08 13:11:09" complexity="1" status="Proposed" />
+				<code gentype="&lt;none&gt;" />
+				<style appearance="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;" />
+				<tags />
+				<xrefs />
+				<extendedProperties tagged="0" package_name="Packaging" />
+				<attributes>
+					<attribute xmi:idref="EAID_5F1C33A7_F9E7_4e9c_A85E_24B02CED5154" name="log" scope="Public">
+						<initial />
+						<documentation value="The textual output produced while the QualityCheck ran, used to diagnose a FAILED status." />
+						<model ea_localid="537" ea_guid="{5F1C33A7-F9E7-4e9c-A85E-24B02CED5154}" />
+						<properties type="String" collection="false" static="0" duplicates="0" changeability="changeable" />
+						<coords ordered="0" />
+						<containment containment="Not Specified" position="1" />
+						<stereotype />
+						<bounds lower="0" upper="1" />
+						<options />
+						<style />
+						<styleex value="volatile=0;" />
+						<tags />
+						<xrefs />
+					</attribute>
+					<attribute xmi:idref="EAID_CC175048_EE45_43f5_B867_69D13DCB10D9" name="status" scope="Public">
+						<initial />
+						<documentation value="The current state of the QualityCheck in its lifecycle, typed as QualityCheckStatusKind." />
+						<model ea_localid="538" ea_guid="{CC175048-EE45-43f5-B867-69D13DCB10D9}" />
+						<properties type="QualityCheckStatusKind" collection="false" static="0" duplicates="0" changeability="changeable" />
+						<coords ordered="0" />
+						<containment containment="Not Specified" position="2" />
+						<stereotype />
+						<bounds lower="1" upper="1" />
+						<options />
+						<style />
+						<styleex value="volatile=0;" />
+						<tags />
+						<xrefs />
+					</attribute>
+					<attribute xmi:idref="EAID_CE435432_C7CC_4781_8835_EF152A76F06C" name="title" scope="Public">
+						<initial />
+						<documentation value="The display title of the QualityCheck, derived from the name of its qualityCheckType." />
+						<model ea_localid="536" ea_guid="{CE435432-C7CC-4781-8835-EF152A76F06C}" />
+						<properties type="String" derived="1" collection="false" static="0" duplicates="0" changeability="changeable" />
+						<coords ordered="0" />
+						<containment containment="Not Specified" position="0" />
+						<stereotype />
+						<bounds lower="1" upper="1" />
+						<options />
+						<style />
+						<styleex value="volatile=0;" />
+						<tags />
+						<xrefs />
+					</attribute>
+				</attributes>
+				<links>
+					<Aggregation xmi:id="EAID_4F7584E8_D3A0_44e0_915F_47B0CE7EFDAE" start="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" end="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" />
+					<Generalization xmi:id="EAID_7C54FD19_FC48_4B3B_9274_6F9DE1DFD6D9" start="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" end="EAID_7893E744_B7A0_400a_AA2A_00E1BD5F5A0F" />
+					<Association xmi:id="EAID_805B17D4_C1D0_4c9a_8C01_11CAD1906AFC" start="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" end="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89" />
+					<Association xmi:id="EAID_1AF0B39E_D2F7_4cdf_8463_50DB921E3F21" start="EAID_88E567A2_4C86_4df5_B815_57A992FC2912" end="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" />
+				</links>
+			</element>
+  <element xmi:idref="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89" xmi:type="uml:Class" name="QualityCheckType" scope="public" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<model package="EAPK_A652ED1F_50A3_4d46_9DA8_6BB8DCE482B7" tpos="0" ea_localid="935" ea_eleType="element" />
+				<properties documentation="A kind of automated quality check that Forge can run against a PackageVersion, identified by the name and shortName it inherits from Namespace." isSpecification="false" sType="Class" nType="0" scope="public" isRoot="false" isLeaf="false" isAbstract="false" isActive="false" />
+				<project author="atheate" version="1.0" phase="1.0" created="2026-12-08 13:11:58" modified="2026-12-08 13:12:01" complexity="1" status="Proposed" />
+				<code gentype="&lt;none&gt;" />
+				<style appearance="BackColor=-1;BorderColor=-1;BorderWidth=-1;FontColor=-1;VSwimLanes=1;HSwimLanes=1;BorderStyle=0;" />
+				<tags />
+				<xrefs />
+				<extendedProperties tagged="0" package_name="Packaging" />
+				<links>
+					<Aggregation xmi:id="EAID_41BA1632_7819_4311_A438_A1FC0480C43C" start="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89" end="EAID_17429100_7982_41d3_AD5A_241745EAC4FE" />
+					<Generalization xmi:id="EAID_5C2EB0DA_2D95_40ab_8EEC_308378554411" start="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89" end="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058" />
+					<Association xmi:id="EAID_805B17D4_C1D0_4c9a_8C01_11CAD1906AFC" start="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672" end="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89" />
 				</links>
 			</element>
   <element xmi:idref="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29" xmi:type="uml:Class" name="Scope" scope="public" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
@@ -2909,9 +3253,9 @@
 				<xrefs />
 				<tags />
 			</connector>
-  <connector xmi:idref="EAID_74B98476_921E_492f_9E67_BAE9745882B7" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
-				<source xmi:idref="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
-					<model ea_localid="659" type="Class" name="Package" />
+  <connector xmi:idref="EAID_7C54FD19_FC48_4B3B_9274_6F9DE1DFD6D9" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<source xmi:idref="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672">
+					<model ea_localid="934" type="Class" name="QualityCheck" />
 					<role visibility="Public" targetScope="instance" />
 					<type aggregation="none" containment="Unspecified" />
 					<constraints />
@@ -2932,7 +3276,7 @@
 					<xrefs />
 					<tags />
 				</target>
-				<model ea_localid="427" />
+				<model ea_localid="644" />
 				<properties ea_type="Generalization" direction="Source -&gt; Destination" />
 				<parameterSubstitutions />
 				<documentation />
@@ -3019,7 +3363,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Account that owns the APIKey and on whose behalf it acts." />
 					<xrefs value="$XREFPROP=$XID={E7132F4B-0907-4654-84C1-E71CE8E303BB}$XID;$NAM=Stereotypes$NAM;$TYP=connectorSrcEnd property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=managed;FQName=Mycelium::managed;@ENDSTEREO;$DES;$CLT={179C4D7E-699A-49fc-BE86-9A2E5D20D293}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;" />
 					<tags>
 						<tag xmi:id="EAID_55D665D8_C299_438f_84E0_0D7552ADD4FA" name="onAction" value="OnCreate" />
@@ -3052,11 +3396,11 @@
 				<source xmi:idref="EAID_CE60B1AB_3927_4382_B362_016EA94A2C80">
 					<model ea_localid="647" type="Class" name="Account" />
 					<role name="owner" stereotype="managed" visibility="Public" targetScope="instance" />
-					<type aggregation="composite" containment="Unspecified" />
+					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Account that sent, and owns, the PackageInvitation." />
 					<xrefs value="$XREFPROP=$XID={F695A97A-E3B8-4abb-9813-E28DA690ACFE}$XID;$NAM=Stereotypes$NAM;$TYP=connectorSrcEnd property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=managed;FQName=Mycelium::managed;@ENDSTEREO;$DES;$CLT={8BF552D7-FD16-4883-8758-17E13BC36BCC}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;" />
 					<tags>
 						<tag xmi:id="EAID_4479C4AA_885D_4ce0_9102_1CFCE8136FAA" name="onAction" value="OnCreate" />
@@ -3079,7 +3423,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lt="�managed�&#xA;+owner" rb="0..*" rt="+ownedPackageInvitation" />
+				<labels lb="1" lt="�managed�&#xA;+owner" rb="0..*" rt="+ownedPackageInvitation" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3127,7 +3471,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Account that sent, and owns, the OrganizationInvitation." />
 					<xrefs value="$XREFPROP=$XID={0698C6ED-92DA-4583-B32B-C6C05383ECF6}$XID;$NAM=Stereotypes$NAM;$TYP=connectorSrcEnd property$TYP;$VIS=Public$VIS;$PAR=0$PAR;$DES=@STEREO;Name=managed;FQName=Mycelium::managed;@ENDSTEREO;$DES;$CLT={F1A7266E-3349-4e94-A354-31A96E27C26C}$CLT;$SUP=&lt;none&gt;$SUP;$ENDXREF;" />
 					<tags>
 						<tag xmi:id="EAID_5073BCC2_7AAD_4f41_A02F_487EAA381649" name="onAction" value="OnCreate" />
@@ -3159,12 +3503,12 @@
   <connector xmi:idref="EAID_39B7D7E0_93F9_4e97_A343_767C3B6CBC21" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01">
 					<model ea_localid="655" type="Class" name="Organization" />
-					<role visibility="Public" targetScope="instance" />
-					<type multiplicity="*" aggregation="none" containment="Unspecified" />
+					<role name="joinedOrganization" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Organizations this Account is a member of." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3185,7 +3529,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="*" rb="1..*" rt="+member" />
+				<labels lb="0..*" lt="+joinedOrganization" rb="1..*" rt="+member" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3199,7 +3543,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Packages for which this Account is one of the maintainers." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3229,12 +3573,12 @@
   <connector xmi:idref="EAID_42018175_11F9_4022_84DE_4FA17FC3D3B2" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_308123F2_0EF0_4cca_B5D2_ED4A358E022B">
 					<model ea_localid="658" type="Class" name="OrganizationInvitation" />
-					<role name="organizationInvitation" visibility="Public" targetScope="instance" />
+					<role name="receivedOrganizationInvitation" visibility="Public" targetScope="instance" />
 					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The OrganizationInvitations this Account has received." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3255,7 +3599,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="0..*" lt="+organizationInvitation" rb="1" rt="+target" />
+				<labels lb="0..*" lt="+receivedOrganizationInvitation" rb="1" rt="+target" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3264,12 +3608,12 @@
   <connector xmi:idref="EAID_428A1FCF_E91A_4f88_88B4_62C30EE69428" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_7F7FC764_FFCB_4383_B10D_2D967C351E01">
 					<model ea_localid="655" type="Class" name="Organization" />
-					<role visibility="Public" targetScope="instance" />
-					<type multiplicity="*" aggregation="none" containment="Unspecified" />
+					<role name="administeredOrganization" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Organizations this Account administers." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3290,7 +3634,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="*" rb="1..*" rt="+administrator" />
+				<labels lb="0..*" lt="+administeredOrganization" rb="1..*" rt="+administrator" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3299,12 +3643,12 @@
   <connector xmi:idref="EAID_542A162D_DE42_4b01_9B5F_17A7DA9D182F" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
 					<model ea_localid="659" type="Class" name="Package" />
-					<role name="ownedPackage" visibility="Public" targetScope="instance" />
+					<role name="ownerOfPackage" visibility="Public" targetScope="instance" />
 					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Packages for which this Account is one of the owners." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3325,7 +3669,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="0..*" lt="+ownedPackage" rb="1..*" rt="+packageOwner" />
+				<labels lb="0..*" lt="+ownerOfPackage" rb="1..*" rt="+packageOwner" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3339,7 +3683,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Forge that contains the Account." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3369,12 +3713,12 @@
   <connector xmi:idref="EAID_CF987416_2AAB_4120_9898_1EEA35FA0EF9" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_78946262_88A9_441c_B65D_B0BD9BB8420A">
 					<model ea_localid="660" type="Class" name="PackageInvitation" />
-					<role name="packageInvitation" visibility="Public" targetScope="instance" />
+					<role name="receivedPackageInvitation" visibility="Public" targetScope="instance" />
 					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The PackageInvitations this Account has received." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3395,7 +3739,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="0..*" lt="+packageInvitation" rb="1" rt="+target" />
+				<labels lb="0..*" lt="+receivedPackageInvitation" rb="1" rt="+target" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3405,11 +3749,11 @@
 				<source xmi:idref="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
 					<model ea_localid="651" type="Class" name="Forge" />
 					<role name="forge" visibility="Public" targetScope="instance" />
-					<type multiplicity="1" aggregation="none" containment="Unspecified" />
+					<type multiplicity="0..1" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Forge this Account administers." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3430,7 +3774,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="1" lt="+forge" rb="1..*" rt="+administrator" />
+				<labels lb="0..1" lt="+forge" rb="1..*" rt="+administrator" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3444,7 +3788,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Addresses located in this Country." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3475,11 +3819,11 @@
 				<source xmi:idref="EAID_72DEAA6C_B955_498d_9BBE_A2478380CD29">
 					<model ea_localid="666" type="Class" name="Scope" />
 					<role name="primaryAddressOf" visibility="Public" targetScope="instance" />
-					<type multiplicity="1" aggregation="none" containment="Unspecified" />
+					<type multiplicity="0..1" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Scope for which this Address is the primary address; empty when it is not." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3500,7 +3844,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="1" lt="+primaryAddressOf" rb="0..1" rt="+primaryAddress" />
+				<labels lb="0..1" lt="+primaryAddressOf" rb="0..1" rt="+primaryAddress" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3514,7 +3858,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Scope that owns the Address." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3549,7 +3893,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Forge that contains the Country." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3584,7 +3928,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Forge that contains the Organization." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3619,7 +3963,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Forge that contains the Tag." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3688,7 +4032,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Forge that contains the ProfileType." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3723,7 +4067,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Forge that contains the PackageType." />
 					<xrefs />
 					<tags />
 				</source>
@@ -3754,17 +4098,17 @@
 				<source xmi:idref="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
 					<model ea_localid="651" type="Class" name="Forge" />
 					<role name="forge" visibility="Public" targetScope="instance" />
-					<type aggregation="none" containment="Unspecified" />
+					<type multiplicity="0..1" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Non-Navigable;" />
-					<documentation />
+					<documentation value="The Forge whose administrators curated this Tag; empty when the Tag is not curated." />
 					<xrefs />
 					<tags />
 				</source>
 				<target xmi:idref="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D">
 					<model ea_localid="667" type="Class" name="Tag" />
-					<role name="curatedTags" visibility="Public" targetScope="instance" />
+					<role name="curatedTag" visibility="Public" targetScope="instance" />
 					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
@@ -3779,7 +4123,109 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lt="+forge" rb="0..*" rt="+curatedTags" />
+				<labels lb="0..1" lt="+forge" rb="0..*" rt="+curatedTag" />
+				<extendedProperties virtualInheritance="0" />
+				<style />
+				<xrefs />
+				<tags />
+			</connector>
+  <connector xmi:idref="EAID_41BA1632_7819_4311_A438_A1FC0480C43C" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<source xmi:idref="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89">
+					<model ea_localid="935" type="Class" name="QualityCheckType" />
+					<role name="qualityCheckType" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;" />
+					<documentation value="The QualityCheckTypes that are known to Forge." />
+					<xrefs />
+					<tags />
+				</source>
+				<target xmi:idref="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
+					<model ea_localid="651" type="Class" name="Forge" />
+					<role name="owner" visibility="Public" targetScope="instance" />
+					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
+					<documentation value="The Forge that contains the QualityCheckType." />
+					<xrefs />
+					<tags />
+				</target>
+				<model ea_localid="642" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<modifiers isRoot="false" isLeaf="false" />
+				<documentation />
+				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
+				<labels lb="0..*" lt="+qualityCheckType" rb="1" rt="+owner" />
+				<extendedProperties virtualInheritance="0" />
+				<style />
+				<xrefs />
+				<tags />
+			</connector>
+  <connector xmi:idref="EAID_4F7584E8_D3A0_44e0_915F_47B0CE7EFDAE" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<source xmi:idref="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672">
+					<model ea_localid="934" type="Class" name="QualityCheck" />
+					<role name="qualityCheck" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;" />
+					<documentation value="The QualityChecks that have been run, or are scheduled to run, in Forge." />
+					<xrefs />
+					<tags />
+				</source>
+				<target xmi:idref="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
+					<model ea_localid="651" type="Class" name="Forge" />
+					<role name="owner" visibility="Public" targetScope="instance" />
+					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
+					<documentation value="The Forge that contains the QualityCheck." />
+					<xrefs />
+					<tags />
+				</target>
+				<model ea_localid="641" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<modifiers isRoot="false" isLeaf="false" />
+				<documentation />
+				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
+				<labels lb="0..*" lt="+qualityCheck" rb="1" rt="+owner" />
+				<extendedProperties virtualInheritance="0" />
+				<style />
+				<xrefs />
+				<tags />
+			</connector>
+  <connector xmi:idref="EAID_77BAABA3_8033_4105_AEEC_0578D485E9E1" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<source xmi:idref="EAID_2D1413C5_3DAF_401b_8394_B797588023F3">
+					<model ea_localid="917" type="Class" name="License" />
+					<role name="license" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;" />
+					<documentation value="The collection of available licenses.&#xA;" />
+					<xrefs />
+					<tags />
+				</source>
+				<target xmi:idref="EAID_17429100_7982_41d3_AD5A_241745EAC4FE">
+					<model ea_localid="651" type="Class" name="Forge" />
+					<role name="owner" visibility="Public" targetScope="instance" />
+					<type multiplicity="1" aggregation="composite" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
+					<documentation value="The Forge owner" />
+					<xrefs />
+					<tags />
+				</target>
+				<model ea_localid="640" />
+				<properties ea_type="Aggregation" subtype="Strong" direction="Destination -&gt; Source" />
+				<modifiers isRoot="false" isLeaf="false" />
+				<documentation />
+				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
+				<labels lb="0..*" lt="+license" rb="1" rt="+owner" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -3890,18 +4336,18 @@
   <connector xmi:idref="EAID_289A3C0C_3C75_42af_B423_BB1C28CD8A1F" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
 					<model ea_localid="663" type="Class" name="PackageVersion" />
-					<role name="versions" visibility="Public" targetScope="instance" />
-					<type aggregation="none" containment="Unspecified" />
+					<role name="version" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Non-Navigable;" />
-					<documentation />
+					<documentation value="The PackageVersions distributed under this License." />
 					<xrefs />
 					<tags />
 				</source>
 				<target xmi:idref="EAID_2D1413C5_3DAF_401b_8394_B797588023F3">
 					<model ea_localid="917" type="Class" name="License" />
-					<role name="applicableLicenses" visibility="Public" targetScope="instance" />
+					<role name="applicableLicense" visibility="Public" targetScope="instance" />
 					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
@@ -3916,7 +4362,41 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lt="+versions" rb="0..*" rt="+applicableLicenses" />
+				<labels lb="0..*" lt="+version" rb="0..*" rt="+applicableLicense" />
+				<extendedProperties virtualInheritance="0" />
+				<style />
+				<xrefs />
+				<tags />
+			</connector>
+  <connector xmi:idref="EAID_5C2EB0DA_2D95_40ab_8EEC_308378554411" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<source xmi:idref="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89">
+					<model ea_localid="935" type="Class" name="QualityCheckType" />
+					<role visibility="Public" targetScope="instance" />
+					<type aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;" />
+					<documentation />
+					<xrefs />
+					<tags />
+				</source>
+				<target xmi:idref="EAID_195786BF_3D5E_4b05_B9B1_BBC23C3CB058">
+					<model ea_localid="654" type="Class" name="Namespace" />
+					<role visibility="Public" targetScope="instance" />
+					<type aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="true" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;" />
+					<documentation />
+					<xrefs />
+					<tags />
+				</target>
+				<model ea_localid="643" />
+				<properties ea_type="Generalization" direction="Source -&gt; Destination" />
+				<parameterSubstitutions />
+				<documentation />
+				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
+				<labels />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -4027,12 +4507,12 @@
   <connector xmi:idref="EAID_EAE456B8_2290_4455_80B4_5191AC199252" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_308123F2_0EF0_4cca_B5D2_ED4A358E022B">
 					<model ea_localid="658" type="Class" name="OrganizationInvitation" />
-					<role name="invitation" visibility="Public" targetScope="instance" />
+					<role name="organizationInvitation" visibility="Public" targetScope="instance" />
 					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The OrganizationInvitations issued for this Organization." />
 					<xrefs />
 					<tags />
 				</source>
@@ -4053,7 +4533,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels lb="0..*" lt="+invitation" rb="1" rt="+organization" />
+				<labels lb="0..*" lt="+organizationInvitation" rb="1" rt="+organization" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -4067,7 +4547,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Packages of this PackageType." />
 					<xrefs />
 					<tags />
 				</source>
@@ -4097,18 +4577,18 @@
   <connector xmi:idref="EAID_42D430BA_78D2_40fb_BDA1_CA46BFB7B95E" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_65683CA4_032F_457d_B996_A3893C4293CA">
 					<model ea_localid="659" type="Class" name="Package" />
-					<role visibility="Public" targetScope="instance" />
-					<type aggregation="none" containment="Unspecified" />
+					<role name="taggedPackage" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Non-Navigable;" />
-					<documentation />
+					<documentation value="The Packages this Tag has been applied to." />
 					<xrefs />
 					<tags />
 				</source>
 				<target xmi:idref="EAID_B267D33A_7D03_4de8_BC66_066A0EC0DF2D">
 					<model ea_localid="667" type="Class" name="Tag" />
-					<role name="appliedTags" visibility="Public" targetScope="instance" />
+					<role name="appliedTag" visibility="Public" targetScope="instance" />
 					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
@@ -4123,7 +4603,7 @@
 				<parameterSubstitutions />
 				<documentation />
 				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
-				<labels rb="0..*" rt="+appliedTags" />
+				<labels lb="0..*" lt="+taggedPackage" rb="0..*" rt="+appliedTag" />
 				<extendedProperties virtualInheritance="0" />
 				<style />
 				<xrefs />
@@ -4137,7 +4617,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Package that contains this PackageVersion." />
 					<xrefs />
 					<tags />
 				</source>
@@ -4172,7 +4652,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Scope (Account or Organization) that owns the Package and under whose namespace it is published." />
 					<xrefs />
 					<tags />
 				</source>
@@ -4207,7 +4687,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The PackageInvitations issued for this Package." />
 					<xrefs />
 					<tags />
 				</source>
@@ -4234,6 +4714,76 @@
 				<xrefs />
 				<tags />
 			</connector>
+  <connector xmi:idref="EAID_1AF0B39E_D2F7_4cdf_8463_50DB921E3F21" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<source xmi:idref="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
+					<model ea_localid="663" type="Class" name="PackageVersion" />
+					<role name="packageVersion" visibility="Public" targetScope="instance" />
+					<type multiplicity="1" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Non-Navigable;" />
+					<documentation value="The PackageVersion this QualityCheck was run against." />
+					<xrefs />
+					<tags />
+				</source>
+				<target xmi:idref="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672">
+					<model ea_localid="934" type="Class" name="QualityCheck" />
+					<role name="qualityCheck" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;" />
+					<documentation value="The QualityChecks run against this PackageVersion." />
+					<xrefs />
+					<tags />
+				</target>
+				<model ea_localid="639" />
+				<properties ea_type="Association" direction="Source -&gt; Destination" />
+				<modifiers isRoot="false" isLeaf="false" />
+				<parameterSubstitutions />
+				<documentation />
+				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
+				<labels lb="1" lt="+packageVersion" rb="0..*" rt="+qualityCheck" />
+				<extendedProperties virtualInheritance="0" />
+				<style />
+				<xrefs />
+				<tags />
+			</connector>
+  <connector xmi:idref="EAID_932EA275_3C6D_4486_A474_A8A079042224" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<source xmi:idref="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
+					<model ea_localid="663" type="Class" name="PackageVersion" />
+					<role name="dependent" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;AllowDuplicates=0;Owned=0;Derived=1;Navigable=Navigable;" />
+					<documentation value="The PackageVersions that depend on this PackageVersion; the inverse of dependsOn, never set directly." />
+					<xrefs />
+					<tags />
+				</source>
+				<target xmi:idref="EAID_88E567A2_4C86_4df5_B815_57A992FC2912">
+					<model ea_localid="663" type="Class" name="PackageVersion" />
+					<role name="dependsOn" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;" />
+					<documentation value="The PackageVersions that this PackageVersion depends on and that must be resolved for it to be used." />
+					<xrefs />
+					<tags />
+				</target>
+				<model ea_localid="637" />
+				<properties ea_type="Association" direction="Bi-Directional" />
+				<modifiers isRoot="false" isLeaf="false" />
+				<parameterSubstitutions />
+				<documentation />
+				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
+				<labels lb="0..*" lt="+/dependent" rb="0..*" rt="+dependsOn" />
+				<extendedProperties virtualInheritance="0" />
+				<style />
+				<xrefs />
+				<tags />
+			</connector>
   <connector xmi:idref="EAID_E46CA9DA_2B68_4638_A050_F2C1D6256329" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
 				<source xmi:idref="EAID_230199C8_76A7_4a35_8CD6_A3F9EEDAD982">
 					<model ea_localid="664" type="Class" name="ProfileLink" />
@@ -4242,7 +4792,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The ProfileLinks that point to a profile on this ProfileType's platform." />
 					<xrefs />
 					<tags />
 				</source>
@@ -4277,7 +4827,7 @@
 					<constraints />
 					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
 					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Unspecified;" />
-					<documentation />
+					<documentation value="The Scope that owns the ProfileLink." />
 					<xrefs />
 					<tags />
 				</source>
@@ -4304,10 +4854,42 @@
 				<xrefs />
 				<tags />
 			</connector>
+  <connector xmi:idref="EAID_805B17D4_C1D0_4c9a_8C01_11CAD1906AFC" xmlns:xmi="http://www.omg.org/spec/XMI/20131001">
+				<source xmi:idref="EAID_FAC5BC3A_3013_4752_BEFA_D7F5B4A3D672">
+					<model ea_localid="934" type="Class" name="QualityCheck" />
+					<role name="qualityCheck" visibility="Public" targetScope="instance" />
+					<type multiplicity="0..*" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Non-Navigable;" />
+					<documentation value="The QualityChecks that are executions of this QualityCheckType." />
+					<xrefs />
+					<tags />
+				</source>
+				<target xmi:idref="EAID_BFBEAEF6_DF44_45eb_8CEC_E7E65B4E6A89">
+					<model ea_localid="935" type="Class" name="QualityCheckType" />
+					<role name="qualityCheckType" visibility="Public" targetScope="instance" />
+					<type multiplicity="1" aggregation="none" containment="Unspecified" />
+					<constraints />
+					<modifiers isOrdered="false" changeable="none" isNavigable="false" />
+					<style value="Union=0;Derived=0;AllowDuplicates=0;Owned=0;Navigable=Navigable;" />
+					<documentation value="The QualityCheckType this QualityCheck is an execution of." />
+					<xrefs />
+					<tags />
+				</target>
+				<model ea_localid="638" />
+				<properties ea_type="Association" direction="Source -&gt; Destination" />
+				<modifiers isRoot="false" isLeaf="false" />
+				<parameterSubstitutions />
+				<documentation />
+				<appearance linemode="3" linecolor="-1" linewidth="0" seqno="0" headStyle="0" lineStyle="0" />
+				<labels lb="0..*" lt="+qualityCheck" rb="1" rt="+qualityCheckType" />
+				<extendedProperties virtualInheritance="0" />
+				<style />
+				<xrefs />
+				<tags />
+			</connector>
 </connectors><primitivetypes>
   <packagedElement xmlns:xmi="http://www.omg.org/spec/XMI/20131001" xmi:type="uml:Package" xmi:id="EAPrimitiveTypesPackage" name="EA_PrimitiveTypes_Package" />
 </primitivetypes><profiles /></xmi:extension>
-  <mofext:Tag xmi:id="mycelium-release-version" name="eu.stariongroup.mycelium.version" value="0.6.0" element="EAPK_30A684F4_E37F_453c_B99D_A9C71B00B06E" />
-  <mofext:Tag xmi:id="mycelium-release-packageId" name="eu.stariongroup.mycelium.packageId" value="Mycelium.Model.Forge" element="EAPK_30A684F4_E37F_453c_B99D_A9C71B00B06E" />
-  <mofext:Tag xmi:id="mycelium-release-date" name="eu.stariongroup.mycelium.releaseDate" value="2026-11-24" element="EAPK_30A684F4_E37F_453c_B99D_A9C71B00B06E" />
 </xmi:XMI>
