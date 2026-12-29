@@ -4,7 +4,7 @@
     "title": "Mycelium Fabric — Functional Data Service API",
     "version": "0.4.2",
     "summary": "Platform data surrounding a SysML v2 model: organizations, projects, membership, ownership and reviews.",
-    "description": "The REST surface of the Mycelium Fabric Functional Data Service: the platform data\nthat surrounds a SysML v2 model, rather than the model itself. Projects, branches, commits and model\nelements belong to the Concurrent Server and are reached through the OMG Systems Modelling API; a\nreference held here to anything on that side is an identifier, never embedded content.\n\nGenerated from the Enterprise Architect model `SysML2_Software_Architecture.qea`, in which every\noperation is a `«route»` on an `«apiModule»` class. Six conventions follow from that and are not\nvisible in the paths:\n\n- **Authentication and authorization are uniform.** Every route here validates the bearer token\n  itself and resolves the requesting account from it, so no operation takes a current-user\n  parameter, and none declares 401 or 403 because any of them can answer either. `/internal/auth`\n  is not part of that: it is the nginx `auth_request` target that checks a request bound for the\n  Concurrent Server before it is forwarded there, and it is never invoked for the routes below.\n- **A body never nests a composed child that has routes of its own.** A project body carries no\n  members, ownerships, reviews or protection rules; each is created and deleted through its own\n  path. The one exception is a project's policy, which has no routes and is therefore nested.\n- **Every response carrying model data is a flat array of `Thing`**, discriminated by `@type`, so\n  a client deserialises every read and write the same way. A single resource arrives as a\n  one-element array.\n- **A read can widen to the graph around it.** Every `GET` returning model data accepts\n  `includeReferenced` and `includeComposed`. With neither set the array holds only the requested\n  resources; with either it holds them first and then everything they reference and/or compose,\n  each once.\n- **Every failure carries an `Error`**, the body defined by the OMG Systems Modeling API PSM, so a\n  client reads errors from either server identically.\n- **Server-assigned values are `readOnly`.** The audit stamps and every attribute modelled\n  `«managed»` are omitted from request bodies and present in responses. An identifier may be\n  assigned by the client, so that one request can create several Things that reference each\n  other; otherwise the server assigns it. A `PATCH` body is partial, so it is described by a\n  separate `…Patch` schema with nothing required.\n\nCollections are unpaged, deliberately: the expected volumes do not warrant it.\n\nOperations carry `x-satisfies`, listing the Software System Specification requirements they\nimplement. Seventeen of the fifty-five have none, which is accurate rather than an omission: the\nspecification does not cover reviews, comments or the revocation of an invitation, and the gate,\nsession and policy-read operations are architectural.",
+    "description": "The REST surface of the Mycelium Fabric Functional Data Service: the platform data\nthat surrounds a SysML v2 model, rather than the model itself. Projects, branches, commits and model\nelements belong to the Concurrent Server and are reached through the OMG Systems Modelling API; a\nreference held here to anything on that side is an identifier, never embedded content.\n\nGenerated from the Enterprise Architect model `SysML2_Software_Architecture.qea`, in which every\noperation is a `«route»` on an `«apiModule»` class. Seven conventions follow from that and are not\nvisible in the paths:\n\n- **Authentication and authorization are uniform.** Every route here validates the bearer token\n  itself and resolves the requesting account from it, so no operation takes a current-user\n  parameter, and none declares 401 or 403 because any of them can answer either. `/internal/auth`\n  is not part of that: it is the nginx `auth_request` target that checks a request bound for the\n  Concurrent Server before it is forwarded there, and it is never invoked for the routes below.\n- **Paths follow the composition tree, and a body never nests a composed child.** Every composed\n  resource its owner can navigate to has routes of its own beneath the owner's path, a `GET`\n  among them, so a project body carries no members, ownerships, reviews, protection rules or\n  policy, only their identifiers.\n  The collection queries that span owners and the invitee's answers to an invitation are the only\n  routes outside the tree.\n- **Every response carrying model data is a flat array of `Thing`**, discriminated by `@type`, so\n  a client deserialises every read and write the same way. A single resource arrives as a\n  one-element array.\n- **A read can widen to the graph around it.** Every `GET` returning model data accepts\n  `includeReferenced` and `includeComposed`. With neither set the array holds only the requested\n  resources; with either it holds them first and then everything they reference and/or compose,\n  each once.\n- **Every failure carries an `Error`**, the body defined by the OMG Systems Modeling API PSM, so a\n  client reads errors from either server identically.\n- **Server-assigned values are `readOnly`.** The audit stamps and every property modelled\n  `«managed»` are omitted from request bodies and present in responses. An identifier may be\n  assigned by the client, so that one request can create several Things that reference each\n  other; otherwise the server assigns it.\n- **A `PATCH` body is a JSON Merge Patch** (RFC 7396, `application/merge-patch+json`), described\n  by a `…Patch` schema. It always carries the `@type` and `@id` of the resource it targets, and is\n  refused when they do not name the resource of the path; beyond them it holds only what may change,\n  never a server-assigned or derived value, a value fixed at creation, a composed\n  child, or the owner, which the path fixes. An absent member is left unchanged, `null` clears an\n  optional one, a map merges key by key and an array is replaced whole. No operation replaces a\n  resource, so there is no `PUT`.\n\nCollections are unpaged, deliberately: the expected volumes do not warrant it.\n\nOperations carry `x-satisfies`, listing the Software System Specification requirements they\nimplement. Twenty of the sixty-six have none, which is accurate rather than an omission: the\nspecification does not cover reviews, comments or the revocation of an invitation, and the gate,\nsession and policy-read operations are architectural.",
     "x-mycelium-version": "0.4.2",
     "x-mycelium-packageId": "Mycelium.ICD.FunctionalDataService",
     "x-mycelium-releaseDate": "2026-12-07"
@@ -425,7 +425,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/OrganizationPatch"
               }
@@ -703,6 +703,63 @@
       }
     },
     "/mycelium/organizations/{organizationId}/members/{memberId}": {
+      "get": {
+        "operationId": "getOrganizationMember",
+        "tags": [
+          "Organizations"
+        ],
+        "summary": "Get organization member",
+        "x-satisfies": [
+          "SSS-OA-USR-T18"
+        ],
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/includeReferenced"
+          },
+          {
+            "$ref": "#/components/parameters/includeComposed"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The organization member, followed by the Things it includes when an include parameter is set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
       "patch": {
         "operationId": "updateOrganizationMember",
         "tags": [
@@ -736,7 +793,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/OrganizationMemberPatch"
               }
@@ -883,7 +940,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/OrganizationPolicyPatch"
               }
@@ -914,50 +971,6 @@
       }
     },
     "/mycelium/projects": {
-      "post": {
-        "operationId": "createProject",
-        "tags": [
-          "Projects"
-        ],
-        "summary": "Create project",
-        "description": "The body holds the project, its policy and the requesting user's administrator membership, optionally with further members, ownerships and branch protection rules, linked by client-assigned identifiers, and is created in one transaction.",
-        "x-satisfies": [
-          "SSS-CC-SS-FUU",
-          "SSS-OA-PROJ-TWK",
-          "SSS-PA-STATE-Q8L"
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/Thing"
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "The created project and the things created with it.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/Thing"
-                  }
-                }
-              }
-            }
-          },
-          "default": {
-            "$ref": "#/components/responses/default"
-          }
-        }
-      },
       "get": {
         "operationId": "getProjects",
         "tags": [
@@ -997,7 +1010,116 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}": {
+    "/mycelium/organizations/{organizationId}/projects": {
+      "get": {
+        "operationId": "getOrganizationProjects",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get organization projects",
+        "description": "Scoped by visibility.",
+        "x-satisfies": [
+          "SSS-CC-SS-LEZ"
+        ],
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/includeReferenced"
+          },
+          {
+            "$ref": "#/components/parameters/includeComposed"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The functional projects, followed by the Things they include when an include parameter is set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
+      "post": {
+        "operationId": "createProject",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Create project",
+        "description": "The body holds the project, its policy and the requesting user's administrator membership, optionally with further members, ownerships and branch protection rules, linked by client-assigned identifiers, and is created in one transaction.",
+        "x-satisfies": [
+          "SSS-CC-SS-FUU",
+          "SSS-OA-PROJ-TWK",
+          "SSS-PA-STATE-Q8L"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Thing"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "The created project and the things created with it.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        },
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/mycelium/organizations/{organizationId}/projects/{projectId}": {
       "get": {
         "operationId": "getProject",
         "tags": [
@@ -1008,6 +1130,15 @@
           "SSS-CC-SS-LEZ"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1052,7 +1183,7 @@
           "Projects"
         ],
         "summary": "Update project",
-        "description": "Carries the lifecycle, the mode and the policy flags, so the handler authorises each field rather than the route.",
+        "description": "Carries the lifecycle and the mode, so the handler authorises each field rather than the route.",
         "x-satisfies": [
           "SSS-PA-MGMT-B3R",
           "SSS-PA-MGMT-73C",
@@ -1060,6 +1191,15 @@
           "SSS-PA-STATE-M8T"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1073,7 +1213,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/FunctionalProjectPatch"
               }
@@ -1114,6 +1254,15 @@
         ],
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -1136,7 +1285,7 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/branch-protection-rules": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/branch-protection-rules": {
       "get": {
         "operationId": "getBranchProtectionRules",
         "tags": [
@@ -1147,6 +1296,15 @@
           "SSS-PA-VC-28D"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1185,17 +1343,26 @@
           }
         }
       },
-      "put": {
-        "operationId": "replaceBranchProtectionRules",
+      "post": {
+        "operationId": "createBranchProtectionRule",
         "tags": [
           "Projects"
         ],
-        "summary": "Replace branch protection rules",
-        "description": "The whole set is replaced, since nothing references a rule by identity. Refused when two rules protect the same branch.",
+        "summary": "Create branch protection rule",
+        "description": "Refused when another rule of the project already protects the same branch.",
         "x-satisfies": [
           "SSS-PA-VC-28D"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1211,18 +1378,14 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/BranchProtectionRule"
-                }
+                "$ref": "#/components/schemas/BranchProtectionRule"
               }
             }
-          },
-          "description": "The complete rule set for the project."
+          }
         },
         "responses": {
-          "200": {
-            "description": "The branch protection rules.",
+          "201": {
+            "description": "The branch protection rule, as a one-element array.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1246,7 +1409,199 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/invitations": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/branch-protection-rules/{branchProtectionRuleId}": {
+      "get": {
+        "operationId": "getBranchProtectionRule",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get branch protection rule",
+        "x-satisfies": [
+          "SSS-PA-VC-28D"
+        ],
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "branchProtectionRuleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/includeReferenced"
+          },
+          {
+            "$ref": "#/components/parameters/includeComposed"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The branch protection rule, followed by the Things it includes when an include parameter is set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateBranchProtectionRule",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Update branch protection rule",
+        "description": "Refused when another rule of the project already protects the same branch.",
+        "x-satisfies": [
+          "SSS-PA-VC-28D"
+        ],
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "branchProtectionRuleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/merge-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/BranchProtectionRulePatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The branch protection rule, as a one-element array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteBranchProtectionRule",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Delete branch protection rule",
+        "x-satisfies": [
+          "SSS-PA-VC-28D"
+        ],
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "branchProtectionRuleId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted."
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      }
+    },
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/invitations": {
       "post": {
         "operationId": "createProjectInvitation",
         "tags": [
@@ -1258,6 +1613,15 @@
           "SSS-PA-MGMT-8EF"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1315,6 +1679,15 @@
         ],
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -1353,7 +1726,7 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/members": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/members": {
       "get": {
         "operationId": "getProjectMembers",
         "tags": [
@@ -1364,6 +1737,15 @@
           "SSS-PA-MGMT-8EF"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1414,6 +1796,15 @@
         ],
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -1459,7 +1850,73 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/members/{memberId}": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/members/{memberId}": {
+      "get": {
+        "operationId": "getProjectMember",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get project member",
+        "x-satisfies": [
+          "SSS-PA-MGMT-8EF"
+        ],
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "memberId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/includeReferenced"
+          },
+          {
+            "$ref": "#/components/parameters/includeComposed"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The project member, followed by the Things it includes when an include parameter is set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
       "patch": {
         "operationId": "updateProjectMember",
         "tags": [
@@ -1473,6 +1930,15 @@
           "SSS-PT-UI-256"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1495,7 +1961,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/ProjectMemberPatch"
               }
@@ -1539,6 +2005,15 @@
         ],
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -1573,7 +2048,7 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/ownerships": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/ownerships": {
       "get": {
         "operationId": "getProjectOwnerships",
         "tags": [
@@ -1584,6 +2059,15 @@
           "SSS-PA-MGMT-YC1"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1633,6 +2117,15 @@
         ],
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -1675,7 +2168,73 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/ownerships/{ownershipId}": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/ownerships/{ownershipId}": {
+      "get": {
+        "operationId": "getProjectOwnership",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get project ownership",
+        "x-satisfies": [
+          "SSS-PA-MGMT-YC1"
+        ],
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "ownershipId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/includeReferenced"
+          },
+          {
+            "$ref": "#/components/parameters/includeComposed"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The ownership, followed by the Things it includes when an include parameter is set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
       "patch": {
         "operationId": "updateProjectOwnership",
         "tags": [
@@ -1686,6 +2245,15 @@
           "SSS-PA-MGMT-YC1"
         ],
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1708,7 +2276,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/OwnershipPatch"
               }
@@ -1749,6 +2317,15 @@
         ],
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -1783,7 +2360,126 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/reviews": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/policy": {
+      "get": {
+        "operationId": "getProjectPolicy",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get project policy",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/includeReferenced"
+          },
+          {
+            "$ref": "#/components/parameters/includeComposed"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The project policy, followed by the Things it includes when an include parameter is set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateProjectPolicy",
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Update project policy",
+        "x-satisfies": [
+          "SSS-PA-VC-BE1",
+          "SSS-PA-PKG-X4M",
+          "SSS-PT-PUB-A3P"
+        ],
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/merge-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/FunctionalProjectPolicyPatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The project policy, as a one-element array.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      }
+    },
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/reviews": {
       "get": {
         "operationId": "getReviews",
         "tags": [
@@ -1791,6 +2487,15 @@
         ],
         "summary": "Get reviews",
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1838,6 +2543,15 @@
         "description": "Both branches live in the Concurrent Server, so only their identifiers are held here. Refused unless the target branch is protected and every reviewer is a project member.",
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -1883,7 +2597,7 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/reviews/{reviewId}": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/reviews/{reviewId}": {
       "get": {
         "operationId": "getReview",
         "tags": [
@@ -1891,6 +2605,15 @@
         ],
         "summary": "Get review",
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -1947,6 +2670,15 @@
         "description": "Carries the status and the reviewer set, so submitting, approving and requesting changes are all status changes. Refused unless every reviewer of an open review is a project member.",
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -1968,7 +2700,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReviewPatch"
               }
@@ -2009,6 +2741,15 @@
         "description": "Composition carries the delete down to every comment thread.",
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -2040,7 +2781,7 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/reviews/{reviewId}/comments": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/reviews/{reviewId}/comments": {
       "get": {
         "operationId": "getReviewComments",
         "tags": [
@@ -2049,6 +2790,15 @@
         "summary": "Get review comments",
         "description": "Replies are identified rather than nested; includeComposed brings them into the same response.",
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -2105,6 +2855,15 @@
         "description": "A quote is a comment carrying the message it quotes; a reply is posted on the comment's own replies route.",
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -2156,7 +2915,79 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/reviews/{reviewId}/comments/{commentId}": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/reviews/{reviewId}/comments/{commentId}": {
+      "get": {
+        "operationId": "getReviewComment",
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "Get review comment",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "commentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/includeReferenced"
+          },
+          {
+            "$ref": "#/components/parameters/includeComposed"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The comment, followed by the Things it includes when an include parameter is set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
       "patch": {
         "operationId": "updateReviewComment",
         "tags": [
@@ -2165,6 +2996,15 @@
         "summary": "Update review comment",
         "description": "Resolving a comment is a status change.",
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -2196,7 +3036,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/CommentPatch"
               }
@@ -2233,6 +3073,15 @@
         "summary": "Delete review comment",
         "description": "Composition carries the delete down to the replies.",
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -2274,7 +3123,7 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/reviews/{reviewId}/comments/{commentId}/replies": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/reviews/{reviewId}/comments/{commentId}/replies": {
       "get": {
         "operationId": "getReviewCommentReplies",
         "tags": [
@@ -2282,6 +3131,15 @@
         ],
         "summary": "Get review comment replies",
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -2346,6 +3204,15 @@
         "summary": "Add review comment reply",
         "parameters": [
           {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
             "name": "projectId",
             "in": "path",
             "required": true,
@@ -2406,7 +3273,88 @@
         }
       }
     },
-    "/mycelium/projects/{projectId}/reviews/{reviewId}/comments/{commentId}/replies/{replyId}": {
+    "/mycelium/organizations/{organizationId}/projects/{projectId}/reviews/{reviewId}/comments/{commentId}/replies/{replyId}": {
+      "get": {
+        "operationId": "getReviewCommentReply",
+        "tags": [
+          "Reviews"
+        ],
+        "summary": "Get review comment reply",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "reviewId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "commentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "replyId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/includeReferenced"
+          },
+          {
+            "$ref": "#/components/parameters/includeComposed"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The reply, followed by the Things it includes when an include parameter is set.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Thing"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "default": {
+            "$ref": "#/components/responses/default"
+          }
+        }
+      },
       "patch": {
         "operationId": "updateReviewCommentReply",
         "tags": [
@@ -2414,6 +3362,15 @@
         ],
         "summary": "Update review comment reply",
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -2454,7 +3411,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/ReplyPatch"
               }
@@ -2490,6 +3447,15 @@
         ],
         "summary": "Delete review comment reply",
         "parameters": [
+          {
+            "name": "organizationId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
           {
             "name": "projectId",
             "in": "path",
@@ -2700,7 +3666,7 @@
           "Users"
         ],
         "summary": "Update user",
-        "description": "Limited to the user name, the preferences and the platform status, because Keycloak owns the mail and the identifier.",
+        "description": "Keycloak owns the mail and the identifier, which are therefore not part of the patch.",
         "x-satisfies": [
           "SSS-IA-USR-Q2N",
           "SSS-OA-USR-N35"
@@ -2719,7 +3685,7 @@
         "requestBody": {
           "required": true,
           "content": {
-            "application/json": {
+            "application/merge-patch+json": {
               "schema": {
                 "$ref": "#/components/schemas/UserPatch"
               }
@@ -3004,6 +3970,65 @@
         ],
         "additionalProperties": false
       },
+      "BranchProtectionRulePatch": {
+        "type": "object",
+        "description": "A JSON Merge Patch (RFC 7396) of a BranchProtectionRule: an absent member is left unchanged.",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "const": "BranchProtectionRule",
+            "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
+          },
+          "@id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Represents the unique identifier that allow entity identification."
+          },
+          "reviewRequired": {
+            "type": "boolean",
+            "description": "Indicates whether at least one approved Review is required before a merge can proceed."
+          },
+          "engineeringBranchId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The Guid referencing the protected branch in the Concurrent Server."
+          },
+          "mergeAllowedFor": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProjectMemberRole"
+            },
+            "minItems": 1,
+            "description": "The set of ProjectMemberRole values permitted to merge into this protected branch."
+          },
+          "name": {
+            "type": "string",
+            "description": "Gets or sets the name of the current rule."
+          },
+          "minimumRequiredApprovals": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Gets or sets the number of approval(s) required before being allowed to merge a Branch.",
+            "minimum": 0
+          },
+          "defaultReviewers": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "Identifies each User; null empties it."
+          }
+        },
+        "required": [
+          "@id",
+          "@type"
+        ],
+        "additionalProperties": false
+      },
       "Comment": {
         "type": "object",
         "description": "Represents a user comment attached to a Review, targeting a specific model element. Supports threaded replies.",
@@ -3087,7 +4112,7 @@
       },
       "CommentPatch": {
         "type": "object",
-        "description": "A partial Comment; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a Comment: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -3099,38 +4124,9 @@
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
           },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
           "content": {
             "type": "string",
             "description": "The textual content of the message."
-          },
-          "quotes": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the quoted Message, which is either a Comment or a Reply."
           },
           "status": {
             "$ref": "#/components/schemas/CommentStatus",
@@ -3140,20 +4136,6 @@
             "type": "string",
             "format": "uuid",
             "description": "The Guid of the SysML v2 model element this comment is attached to in the Concurrent Server."
-          },
-          "owningReview": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the Review."
-          },
-          "replies": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true,
-            "description": "Identifies each Reply, each of which has its own routes."
           }
         },
         "required": [
@@ -3307,7 +4289,10 @@
             "description": "Identifies each BranchProtectionRule, each of which has its own routes."
           },
           "policy": {
-            "$ref": "#/components/schemas/FunctionalProjectPolicy"
+            "type": "string",
+            "format": "uuid",
+            "readOnly": true,
+            "description": "Identifies the FunctionalProjectPolicy, which has its own routes."
           }
         },
         "required": [
@@ -3319,7 +4304,6 @@
           "lifecycle",
           "name",
           "owningOrganization",
-          "policy",
           "sharedPreferences",
           "visibility"
         ],
@@ -3327,7 +4311,7 @@
       },
       "FunctionalProjectPatch": {
         "type": "object",
-        "description": "A partial FunctionalProject; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a FunctionalProject: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -3338,30 +4322,6 @@
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
-          },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
           },
           "engineeringProjectId": {
             "type": "string",
@@ -3391,53 +4351,12 @@
           "sharedPreferences": {
             "type": "object",
             "additionalProperties": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             },
-            "description": "Collects all preferences created and shared by users, to create common custom views."
-          },
-          "owningOrganization": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the Organization."
-          },
-          "reviews": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true,
-            "description": "Identifies each Review, each of which has its own routes."
-          },
-          "involves": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true,
-            "description": "Identifies each ProjectMember, each of which has its own routes."
-          },
-          "defines": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true,
-            "description": "Identifies each Ownership, each of which has its own routes."
-          },
-          "branchRules": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true,
-            "description": "Identifies each BranchProtectionRule, each of which has its own routes."
-          },
-          "policy": {
-            "$ref": "#/components/schemas/FunctionalProjectPolicy"
+            "description": "Collects all preferences created and shared by users, to create common custom views; each key merges separately, and a null value removes it."
           }
         },
         "required": [
@@ -3499,8 +4418,7 @@
           "owningProject": {
             "type": "string",
             "format": "uuid",
-            "description": "Identifies the FunctionalProject.",
-            "readOnly": true
+            "description": "Identifies the FunctionalProject."
           }
         },
         "required": [
@@ -3508,7 +4426,41 @@
           "@type",
           "allowAutoNamespaceImport",
           "allowAutoPublishMode",
-          "allowVersionBranching"
+          "allowVersionBranching",
+          "owningProject"
+        ],
+        "additionalProperties": false
+      },
+      "FunctionalProjectPolicyPatch": {
+        "type": "object",
+        "description": "A JSON Merge Patch (RFC 7396) of a FunctionalProjectPolicy: an absent member is left unchanged.",
+        "properties": {
+          "@type": {
+            "type": "string",
+            "const": "FunctionalProjectPolicy",
+            "description": "The name of the concrete class, discriminating a Thing within a mixed collection."
+          },
+          "@id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Represents the unique identifier that allow entity identification."
+          },
+          "allowAutoPublishMode": {
+            "type": "boolean",
+            "description": "Asserts if publish mode can be set on this project or not."
+          },
+          "allowAutoNamespaceImport": {
+            "type": "boolean",
+            "description": "Asserts if automatically importing namespace is allowed or not."
+          },
+          "allowVersionBranching": {
+            "type": "boolean",
+            "description": "Asserts that the branching system for the version control is allowed or not."
+          }
+        },
+        "required": [
+          "@id",
+          "@type"
         ],
         "additionalProperties": false
       },
@@ -3753,7 +4705,7 @@
       },
       "OrganizationMemberPatch": {
         "type": "object",
-        "description": "A partial OrganizationMember; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a OrganizationMember: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -3765,43 +4717,9 @@
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
           },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
           "role": {
             "$ref": "#/components/schemas/OrganizationMembershipRole",
             "description": "The OrganizationMembershipRole assigned to the user within the organization."
-          },
-          "owningOrganization": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the Organization."
-          },
-          "user": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User."
           }
         },
         "required": [
@@ -3821,7 +4739,7 @@
       },
       "OrganizationPatch": {
         "type": "object",
-        "description": "A partial Organization; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a Organization: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -3832,30 +4750,6 @@
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
-          },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
           },
           "name": {
             "type": "string",
@@ -3868,31 +4762,6 @@
           "description": {
             "type": "string",
             "description": "A short human-readable description of the organization."
-          },
-          "involvedUser": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true,
-            "description": "Identifies each OrganizationMember, each of which has its own routes.",
-            "minItems": 1
-          },
-          "policy": {
-            "type": "string",
-            "format": "uuid",
-            "readOnly": true,
-            "description": "Identifies the OrganizationPolicy, which has its own routes."
-          },
-          "projects": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true,
-            "description": "Identifies each FunctionalProject, each of which has its own routes."
           }
         },
         "required": [
@@ -3969,7 +4838,7 @@
       },
       "OrganizationPolicyPatch": {
         "type": "object",
-        "description": "A partial OrganizationPolicy; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a OrganizationPolicy: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -3980,30 +4849,6 @@
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
-          },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
           },
           "allowProjectCreation": {
             "type": "boolean",
@@ -4016,11 +4861,6 @@
           "grantReadOnlyViewForAudit": {
             "type": "boolean",
             "description": "When true, grants the Organization Administrator implicit read-only access to all projects in the organization for audit purposes."
-          },
-          "owningOrganization": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the Organization."
           }
         },
         "required": [
@@ -4103,7 +4943,7 @@
       },
       "OwnershipPatch": {
         "type": "object",
-        "description": "A partial Ownership; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a Ownership: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -4114,30 +4954,6 @@
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
-          },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
           },
           "name": {
             "type": "string",
@@ -4155,11 +4971,6 @@
             "type": "string",
             "format": "uuid",
             "description": "Gets the engineering metadata definition that has to be mapped to replicate the Ownership on the concurrent server."
-          },
-          "owningProject": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the FunctionalProject."
           }
         },
         "required": [
@@ -4350,7 +5161,7 @@
       },
       "ProjectMemberPatch": {
         "type": "object",
-        "description": "A partial ProjectMember; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a ProjectMember: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -4362,61 +5173,28 @@
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
           },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
           "role": {
             "$ref": "#/components/schemas/ProjectMemberRole",
             "description": "The ProjectMemberRole assigned to the user within the project, determining their editing and access permissions."
           },
-          "isOutsideCollaborator": {
-            "type": "boolean",
-            "description": "Asserts that the current ProjectMember is part of an external Organization than the related FunctionalProject owner. Derived from the user's organization memberships.",
-            "readOnly": true
-          },
-          "owningProject": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the FunctionalProject."
-          },
           "owns": {
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "type": "string",
               "format": "uuid"
             },
-            "description": "Identifies each Ownership."
+            "description": "Identifies each Ownership; null empties it."
           },
           "activeOwnership": {
-            "type": "string",
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uuid",
-            "description": "Identifies the Ownership."
-          },
-          "user": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User."
+            "description": "Identifies the Ownership; null clears it."
           }
         },
         "required": [
@@ -4514,7 +5292,7 @@
       },
       "ReplyPatch": {
         "type": "object",
-        "description": "A partial Reply; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a Reply: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -4526,43 +5304,9 @@
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
           },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
           "content": {
             "type": "string",
             "description": "The textual content of the message."
-          },
-          "quotes": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the quoted Message, which is either a Comment or a Reply."
-          },
-          "owningComment": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the Comment."
           }
         },
         "required": [
@@ -4668,7 +5412,7 @@
       },
       "ReviewPatch": {
         "type": "object",
-        "description": "A partial Review; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a Review: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -4679,30 +5423,6 @@
             "type": "string",
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
-          },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
           },
           "sourceBranchId": {
             "type": "string",
@@ -4726,27 +5446,16 @@
             "type": "string",
             "description": "Gets or sets the description of the current Review."
           },
-          "owningProject": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the FunctionalProject."
-          },
           "reviewers": {
-            "type": "array",
+            "type": [
+              "array",
+              "null"
+            ],
             "items": {
               "type": "string",
               "format": "uuid"
             },
-            "description": "Identifies each User."
-          },
-          "comments": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "readOnly": true,
-            "description": "Identifies each Comment, each of which has its own routes."
+            "description": "Identifies each User; null empties it."
           }
         },
         "required": [
@@ -4919,6 +5628,7 @@
               "type": "string",
               "format": "uuid"
             },
+            "readOnly": true,
             "description": "Identifies each ProjectMember."
           },
           "isPartOfOrganizations": {
@@ -4927,6 +5637,7 @@
               "type": "string",
               "format": "uuid"
             },
+            "readOnly": true,
             "description": "Identifies each OrganizationMember.",
             "minItems": 1
           }
@@ -4935,7 +5646,6 @@
           "@id",
           "@type",
           "email",
-          "isPartOfOrganizations",
           "status",
           "userName",
           "userPreferences"
@@ -4944,7 +5654,7 @@
       },
       "UserPatch": {
         "type": "object",
-        "description": "A partial User; omitted properties are left unchanged.",
+        "description": "A JSON Merge Patch (RFC 7396) of a User: an absent member is left unchanged.",
         "properties": {
           "@type": {
             "type": "string",
@@ -4956,42 +5666,9 @@
             "format": "uuid",
             "description": "Represents the unique identifier that allow entity identification."
           },
-          "createdOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the creation DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedOn": {
-            "type": "string",
-            "format": "date-time",
-            "description": "Provides the last modification DateTime of the current AuditableThing",
-            "readOnly": true
-          },
-          "updatedBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
-          "createdBy": {
-            "type": "string",
-            "format": "uuid",
-            "description": "Identifies the User.",
-            "readOnly": true
-          },
           "userName": {
             "type": "string",
             "description": "The name displayed for the user, initialised from Keycloak at first sign-in and editable afterwards through the platform."
-          },
-          "email": {
-            "type": "string",
-            "description": "The email address of the user, cached from Keycloak for display purposes."
-          },
-          "externalIdentifier": {
-            "type": "string",
-            "description": "The Keycloak user identifier used as the permanent join key between the Functional Server and the identity provider.",
-            "readOnly": true
           },
           "status": {
             "$ref": "#/components/schemas/ActivationStatus",
@@ -5000,26 +5677,12 @@
           "userPreferences": {
             "type": "object",
             "additionalProperties": {
-              "type": "string"
+              "type": [
+                "string",
+                "null"
+              ]
             },
-            "description": "Collects all preferences of the current User to create custom views."
-          },
-          "isPartOfProjects": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "description": "Identifies each ProjectMember."
-          },
-          "isPartOfOrganizations": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "description": "Identifies each OrganizationMember.",
-            "minItems": 1
+            "description": "Collects all preferences of the current User to create custom views; each key merges separately, and a null value removes it."
           }
         },
         "required": [
